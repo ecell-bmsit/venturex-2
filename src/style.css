@@ -600,7 +600,7 @@ header nav a.nav-cta:hover::before,header nav a.nav-cta:focus-visible::before{tr
 .why-flow-pulse{opacity:.92;animation-play-state:running}
 
 @media(min-width:901px){.why-ribbons{top:calc(-1 * clamp(56px,6.8vw,96px) - 12px)}}
-@media(max-width:900px){.why-ribbons{top:0;right:14px}}
+@media(max-width:900px){.why-ribbons{top:0;right:0}}
 
 @media(max-width:360px){
   .why-heading{min-width:0}
