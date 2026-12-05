@@ -579,3 +579,5 @@ header nav a.nav-cta:hover::before,header nav a.nav-cta:focus-visible::before{tr
 @media(max-width:900px){.visual{height:clamp(290px,42vh,360px)}.reference-computer .retro-computer{transform:scale(1.16);transform-origin:center}}
 
 @media(max-width:900px){.reference-computer .retro-computer{transform:none}.visual{height:clamp(330px,46vh,420px)}}
+
+@media(max-width:900px){.header-bar{border-bottom:1px dashed #555}}
