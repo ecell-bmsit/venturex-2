@@ -300,6 +300,8 @@ const faq = [
   ['Is there a specific domain or track for startups?', 'No. VentureX follows an Open Innovation approach, so startups from any domain or industry are welcome to participate.'],
 ];
 
+const registrationUrl = 'https://unstop.com/o/z50C9nJ?lb=8XwWIxhy&utm_medium=Share&utm_source=competitions&utm_campaign=Ecell-bmsitm';
+
 export default function App() {
   const [open, setOpen] = useState(-1);
   const [menuOpen, setMenuOpen] = useState(false);
