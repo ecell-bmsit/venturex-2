@@ -522,7 +522,6 @@ header nav a.is-active{color:#3154ff}
 
 .vx-team-section-head{grid-template-columns:1fr}
 
-@media(min-width:901px){header nav a:nth-child(2){flex:1.55}}
 
 /* Navbar REGISTER EVENT button (desktop + mobile drawer) */
 @media(min-width:901px){

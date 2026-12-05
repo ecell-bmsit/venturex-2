@@ -333,6 +333,19 @@ export default function App() {
     window.scrollTo({top: 0, behavior: 'auto'});
   };
 
+  const openHome = (e) => {
+    e.preventDefault();
+    setMenuOpen(false);
+    if (isTeam) {
+      window.history.pushState(null, '', '/');
+      setIsTeam(false);
+      requestAnimationFrame(() => window.scrollTo({top: 0, behavior: 'auto'}));
+    } else {
+      window.history.replaceState(null, '', '/');
+      window.scrollTo({top: 0, behavior: 'smooth'});
+    }
+  };
+
   const openSection = (id) => (e) => {
     e.preventDefault();
     setMenuOpen(false);
@@ -353,7 +366,7 @@ export default function App() {
     <header className={menuOpen ? 'is-open' : ''}>
       <div className="header-inner">
         <div className="header-bar">
-          <a className="logo" href="#top" onClick={openSection('#top')}>VENTURE<span>X</span></a>
+          <a className="logo" href="/" onClick={openHome}>VENTURE<span>X</span></a>
           <button type="button" className="menu-toggle" aria-expanded={menuOpen} aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'} onClick={() => setMenuOpen((v) => !v)}>
             {menuOpen
               ? <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
@@ -361,8 +374,8 @@ export default function App() {
           </button>
         </div>
         <nav className={menuOpen ? 'is-open' : ''}>
+          <a href="/" onClick={openHome}>HOME</a>
           <a href="#about" onClick={openSection('#about')}>ABOUT</a>
-          <a href="#why" onClick={openSection('#why')}>WHY PARTICIPATE</a>
           <a href="#timeline" onClick={openSection('#timeline')}>TIMELINE</a>
           <a href="#faqs" onClick={openSection('#faqs')}>FAQs</a>
           <a href="/team" className={isTeam ? 'is-active' : ''} onClick={openTeam}>TEAM</a>
