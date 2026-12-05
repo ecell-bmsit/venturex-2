@@ -830,3 +830,13 @@ header nav a.nav-cta:hover::before,header nav a.nav-cta:focus-visible::before{tr
     background-repeat: no-repeat;
   }
 }
+
+.timeline-list article{cursor:default;transition:none}.timeline-list article:hover{background-color:transparent;border-top-color:rgba(255,255,255,.7);padding-inline:0}
+
+.timeline-list article::before,.timeline-list article:hover::before{display:none!important;content:none!important}
+.timeline-list article,.timeline-list article>div,.timeline-list article>small{transition:none!important}
+.timeline-list article:hover{border-top-color:rgba(255,255,255,.7)!important;background:transparent!important;padding-inline:0!important}
+.timeline-list article:hover>div{transform:none!important}
+.timeline-list article:hover>small{box-shadow:none!important}
+
+.about-details .about-detail,.about-details .about-detail:hover{background:transparent!important;box-shadow:none!important;transition:none!important}
