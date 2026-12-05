@@ -6,6 +6,7 @@ import VentureCards from './VentureCards.jsx';
 import EventDetails from './EventDetails.jsx';
 import PixelRibbons from './PixelRibbons.jsx';
 import WhyCardArt from './WhyCardArt.jsx';
+import TeamPage from './TeamPage.jsx';
 
 const HL_GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&*<>/\\|![](){}?+=';
 const HL_CFG = {span: 3, tick: 55, minHold: 320, maxHold: 900, cooldown: 420};
@@ -302,6 +303,7 @@ const faq = [
 export default function App() {
   const [open, setOpen] = useState(-1);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [isTeam, setIsTeam] = useState(() => window.location.hash === '#/team' || window.location.pathname === '/team');
   const heroRef = useRef(null);
   const titleRef = useRef(null);
   const footerBrandRef = useRef(null);
@@ -310,11 +312,45 @@ export default function App() {
   useHeadlineScramble(titleRef);
   useFooterScramble(footerBrandRef);
 
+  useEffect(() => {
+    const sync = () => setIsTeam(window.location.hash === '#/team' || window.location.pathname === '/team');
+    window.addEventListener('hashchange', sync);
+    window.addEventListener('popstate', sync);
+    return () => {
+      window.removeEventListener('hashchange', sync);
+      window.removeEventListener('popstate', sync);
+    };
+  }, []);
+
+  const openTeam = (e) => {
+    e.preventDefault();
+    setMenuOpen(false);
+    if (window.location.hash !== '#/team') window.location.hash = '#/team';
+    setIsTeam(true);
+    window.scrollTo({top: 0, behavior: 'auto'});
+  };
+
+  const openSection = (id) => (e) => {
+    e.preventDefault();
+    setMenuOpen(false);
+    if (isTeam) {
+      if (window.location.hash === '#/team') window.location.hash = id;
+      setIsTeam(false);
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          document.querySelector(id)?.scrollIntoView({behavior: 'smooth'});
+        });
+      });
+    } else {
+      document.querySelector(id)?.scrollIntoView({behavior: 'smooth'});
+    }
+  };
+
   return <div className="page">
     <header className={menuOpen ? 'is-open' : ''}>
       <div className="header-inner">
         <div className="header-bar">
-          <a className="logo" href="#top" onClick={() => setMenuOpen(false)}>VENTURE<span>X</span></a>
+          <a className="logo" href="#top" onClick={openSection('#top')}>VENTURE<span>X</span></a>
           <button type="button" className="menu-toggle" aria-expanded={menuOpen} aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'} onClick={() => setMenuOpen((v) => !v)}>
             {menuOpen
               ? <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
@@ -322,19 +358,22 @@ export default function App() {
           </button>
         </div>
         <nav className={menuOpen ? 'is-open' : ''}>
-          <a href="#about" onClick={() => setMenuOpen(false)}>ABOUT</a>
-          <a href="#why" onClick={() => setMenuOpen(false)}>WHY PARTICIPATE</a>
-          <a href="#timeline" onClick={() => setMenuOpen(false)}>TIMELINE</a>
-          <a href="#faqs" onClick={() => setMenuOpen(false)}>FAQs</a>
+          <a href="#about" onClick={openSection('#about')}>ABOUT</a>
+          <a href="#why" onClick={openSection('#why')}>WHY PARTICIPATE</a>
+          <a href="#timeline" onClick={openSection('#timeline')}>TIMELINE</a>
+          <a href="#faqs" onClick={openSection('#faqs')}>FAQs</a>
+          <a href="#/team" className={isTeam ? 'is-active' : ''} onClick={openTeam}>TEAM</a>
+          <a href="#about" className="black nav-cta" onClick={openSection('#about')}><span>REGISTER EVENT</span></a>
         </nav>
       </div>
     </header>
-    <main id="top">
-      <section className="hero" ref={heroRef} style={{'--tempo': 0.5}}><div className="hero-main"><div className="title-block"><div className="tag rv rv-wipe" style={{'--d': 260}}>E-CELL BMSIT&amp;M PRESENTS</div><div className="big-title rv rv-wipe" style={{'--d': 360}} ref={titleRef}><span className="hl-word rv rv-up" style={{'--d': 440}}>{'VENTURE'.split('').map((c,i)=><i key={i}>{c}</i>)}</span><b className="hl-word rv rv-up" style={{'--d': 540}}><i>X</i></b></div></div><div className="hero-text"><p className="rv rv-rise" style={{'--d': 820}}>A national stage for student founders to pitch their ventures directly to investors.</p><a className="black action rv rv-fade" style={{'--d': 920}} href="#about"><span data-scramble="true">EXPLORE EVENT</span><span>↗</span></a></div></div><div className="hero-bottom"><div className="visual reference-computer rv rv-fade" style={{'--d': 580}}><RetroComputer/></div><div className="facts" aria-label="Event at a glance"><div className="fact-row fact-date"><span className="fact-line rv rv-wipe" style={{'--d': 1000}} data-scramble="true">30 DEC 2026</span><span className="fact-line rv rv-wipe" style={{'--d': 1080}} data-scramble="true">WEDNESDAY</span></div><div className="fact-row fact-location"><span className="fact-line rv rv-wipe" style={{'--d': 1180}} data-scramble="true">BMSIT&amp;M</span><span className="fact-line rv rv-wipe" style={{'--d': 1260}} data-scramble="true">BENGALURU</span></div><div className="fact-row fact-format"><span className="fact-line rv rv-wipe" style={{'--d': 1360}} data-scramble="true">EVENT FORMAT</span><span className="fact-value rv rv-wipe" style={{'--d': 1440}} data-scramble="true">ONLINE → LIVE</span></div></div></div></section>
+    {isTeam ? <TeamPage /> : <main id="top">
+      <section className="hero" ref={heroRef} style={{'--tempo': 0.5}}><div className="hero-main"><div className="title-block"><div className="tag rv rv-wipe" style={{'--d': 260}}>E-CELL BMSIT&amp;M PRESENTS</div><div className="big-title rv rv-wipe" style={{'--d': 360}} ref={titleRef}><span className="hl-word rv rv-up" style={{'--d': 440}}>{'VENTURE'.split('').map((c,i)=><i key={i}>{c}</i>)}</span><b className="hl-word rv rv-up" style={{'--d': 540}}><i>X</i></b></div></div><div className="hero-text"><p className="rv rv-rise" style={{'--d': 820}}>A national stage for student founders to pitch their ventures directly to investors.</p><a className="black action rv rv-fade" style={{'--d': 920}} href="#about"><span data-scramble="true">REGISTER EVENT</span><span>↗</span></a></div></div><div className="hero-bottom"><div className="visual reference-computer rv rv-fade" style={{'--d': 580}}><RetroComputer/></div><div className="facts" aria-label="Event at a glance"><div className="fact-row fact-date"><span className="fact-line rv rv-wipe" style={{'--d': 1000}} data-scramble="true">30 DEC 2026</span><span className="fact-line rv rv-wipe" style={{'--d': 1080}} data-scramble="true">WEDNESDAY</span></div><div className="fact-row fact-location"><span className="fact-line rv rv-wipe" style={{'--d': 1180}} data-scramble="true">BMSIT&amp;M</span><span className="fact-line rv rv-wipe" style={{'--d': 1260}} data-scramble="true">BENGALURU</span></div><div className="fact-row fact-format"><span className="fact-line rv rv-wipe" style={{'--d': 1360}} data-scramble="true">EVENT FORMAT</span><span className="fact-value rv rv-wipe" style={{'--d': 1440}} data-scramble="true">ONLINE → LIVE</span></div></div></div></section>
       <section className="about-section" id="about" aria-labelledby="about-title"><div className="about-panel"><div className="about-content"><h2 id="about-title">ABOUT<br/>VENTUREX</h2><p>VentureX brings promising startups and investors together. Submit your pitch online, then take your venture to the stage for a live investor presentation.</p></div><div className="about-art"><AsciiTentacles/></div></div><EventDetails/></section>
       <section className="why-section" id="why" aria-labelledby="why-title"><div className="why-heading"><h2 id="why-title">WHY<br/>PARTICIPATE?</h2><p>Show the people who can help move your venture forward what you are building and why it matters.</p></div><div className="why-composition"><div className="why-ribbons"><PixelRibbons/></div><div className="why-benefits"><article><div className="why-card-copy"><span>01 / PITCH</span><h3>Pitch to investors</h3><p>Present your venture to investors, show what makes it valuable, and make your vision stand out.</p></div><WhyCardArt variant="fan"/></article><article><div className="why-card-copy"><span>02 / LEARN</span><h3>Learn from experts</h3><p>Get feedback from experienced founders and investors, sharpen your strategy, and build valuable connections.</p></div><WhyCardArt variant="wave"/></article><article><div className="why-card-copy"><span>03 / GROW</span><h3>Find growth opportunities</h3><p>Show your business potential to investors, find the support you need, and take your venture further.</p></div><WhyCardArt variant="loop"/></article></div></div></section>
       <section className="timeline-section" id="timeline" aria-labelledby="timeline-title"><div className="section-head"><h2 id="timeline-title">EVENT<br/>TIMELINE</h2><p>30 DECEMBER 2026<br/>9:00 AM — 4:00 PM IST<br/>BMSIT&amp;M, YELAHANKA, BENGALURU</p></div><div className="timeline-list"><article><span>01</span><div><h3>Submit online</h3><p>Share your startup pitch and video demonstration for evaluation.</p></div><small>ROUND 1</small></article><article><span>02</span><div><h3>Get shortlisted</h3><p>Selected teams are invited to present in person.</p></div><small>SELECTION</small></article><article><span>03</span><div><h3>Pitch to investors</h3><p>Present your product, business model, and vision live at BMSIT&amp;M.</p></div><small>ROUND 2</small></article></div></section>
       <section className="faq" id="faqs"><h2>FREQUENTLY<br/>ASKED<br/>QUESTIONS</h2><div className="faq-list">{faq.map(([q,a],i)=><div className="faq-row" key={q}><button onClick={()=>setOpen(open===i?-1:i)} aria-expanded={open===i} aria-controls={`faq-answer-${i}`}><span>{q}</span><span className="faq-chevron" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></button>{open===i&&<p id={`faq-answer-${i}`}><b>A.</b> {a}</p>}</div>)}</div></section>
-    </main><footer className="site-footer"><div className="footer-computer" aria-hidden="true"><RetroComputer/></div><div className="footer-column footer-brand"><h2 ref={footerBrandRef}>{'VENTUREX'.split('').map((c,i)=><span className="bd-ch" data-c={c} key={i}>{c}</span>)}</h2><p>A national stage for student founders to pitch their ventures to investors.</p><small>BY E-CELL BMSIT&amp;M</small></div><nav className="footer-column footer-links" aria-label="Footer"><h3>EXPLORE</h3><a href="#about">About VentureX</a><a href="#why">Why participate</a><a href="#timeline">Event timeline</a><a href="#faqs">FAQs</a></nav><div className="footer-column footer-event"><h3>LOCATION</h3><p>BMS Institute of Technology &amp; Management<br/>Yelahanka, Bengaluru</p><a href="https://maps.google.com/?q=BMS+Institute+of+Technology+and+Management+Yelahanka+Bengaluru" target="_blank" rel="noreferrer">View campus ↗</a></div></footer>
+    </main>}
+    <footer className="site-footer"><div className="footer-computer" aria-hidden="true"><RetroComputer/></div><div className="footer-column footer-brand"><h2 ref={footerBrandRef}>{'VENTUREX'.split('').map((c,i)=><span className="bd-ch" data-c={c} key={i}>{c}</span>)}</h2><p>A national stage for student founders to pitch their ventures to investors.</p><small>BY E-CELL BMSIT&amp;M</small></div><nav className="footer-column footer-links" aria-label="Footer"><h3>EXPLORE</h3><a href="#about" onClick={openSection('#about')}>About VentureX</a><a href="#why" onClick={openSection('#why')}>Why participate</a><a href="#timeline" onClick={openSection('#timeline')}>Event timeline</a><a href="#faqs" onClick={openSection('#faqs')}>FAQs</a><a href="#/team" onClick={openTeam}>Team</a></nav><div className="footer-column footer-event"><h3>LOCATION</h3><p>BMS Institute of Technology &amp; Management<br/>Yelahanka, Bengaluru</p><a href="https://maps.google.com/?q=BMS+Institute+of+Technology+and+Management+Yelahanka+Bengaluru" target="_blank" rel="noreferrer">View campus ↗</a></div></footer>
   </div>;
 }
