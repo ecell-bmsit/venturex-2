@@ -9,8 +9,74 @@ import WhyCardArt from './WhyCardArt.jsx';
 
 const HL_GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&*<>/\\|![](){}?+=';
 const HL_CFG = {span: 3, tick: 55, minHold: 320, maxHold: 900, cooldown: 420};
+const INTRO_GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/\\<>*#@$%';
+const INTRO_TEMPO = 0.5;
 const FOOTER_GLYPHS = 'ABCDEFGHJKLMNOPQRSTUVWXYZ0123456789#%&/*+<>';
 const FOOTER_OPACITIES = [1, 1, 1, 0.8, 0.35, 0.1];
+
+function useIntroScramble(heroRef) {
+  useEffect(() => {
+    const root = heroRef.current;
+    if (!root) return;
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+
+    const els = [...root.querySelectorAll('[data-scramble]')];
+    if (!els.length) return;
+
+    const timers = [];
+    const intervals = [];
+
+    const scrambleEl = (el) => {
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      const nodes = [];
+      let n;
+      while ((n = walker.nextNode())) {
+        if (n.nodeValue && n.nodeValue.trim()) {
+          nodes.push({node: n, orig: n.nodeValue});
+        }
+      }
+      if (!nodes.length) return;
+      const totalLen = nodes.reduce((sum, item) => sum + item.orig.length, 0);
+      const cycles = 8;
+      let tick = 0;
+      const id = setInterval(() => {
+        let offset = 0;
+        for (const item of nodes) {
+          let out = '';
+          for (let i = 0; i < item.orig.length; i++) {
+            const ch = item.orig[i];
+            const idx = offset + i;
+            if (ch === ' ' || idx < tick - cycles) {
+              out += ch;
+            } else {
+              out += INTRO_GLYPHS[(Math.random() * INTRO_GLYPHS.length) | 0];
+            }
+          }
+          item.node.nodeValue = out;
+          offset += item.orig.length;
+        }
+        if (++tick > totalLen + cycles) {
+          clearInterval(id);
+          for (const item of nodes) item.node.nodeValue = item.orig;
+        }
+      }, 16);
+      intervals.push(id);
+    };
+
+    const startId = setTimeout(() => {
+      els.forEach((el, idx) => {
+        const t = setTimeout(() => scrambleEl(el), idx * 90);
+        timers.push(t);
+      });
+    }, 1100 * INTRO_TEMPO);
+    timers.push(startId);
+
+    return () => {
+      timers.forEach(clearTimeout);
+      intervals.forEach(clearInterval);
+    };
+  }, [heroRef]);
+}
 
 function useHeadlineScramble(containerRef) {
   useEffect(() => {
@@ -236,9 +302,11 @@ const faq = [
 export default function App() {
   const [open, setOpen] = useState(-1);
   const [menuOpen, setMenuOpen] = useState(false);
+  const heroRef = useRef(null);
   const titleRef = useRef(null);
   const footerBrandRef = useRef(null);
 
+  useIntroScramble(heroRef);
   useHeadlineScramble(titleRef);
   useFooterScramble(footerBrandRef);
 
@@ -262,7 +330,7 @@ export default function App() {
       </div>
     </header>
     <main id="top">
-      <section className="hero"><div className="hero-main"><div className="title-block"><div className="tag">E-CELL BMSIT&amp;M PRESENTS</div><div className="big-title" ref={titleRef}><span className="hl-word">{'VENTURE'.split('').map((c,i)=><i key={i}>{c}</i>)}</span><b className="hl-word"><i>X</i></b></div></div><div className="hero-text"><p>A national stage for student founders to pitch their ventures directly to investors.</p><a className="black action" href="#about"><span>EXPLORE EVENT</span><span>↗</span></a></div></div><div className="hero-bottom"><div className="visual reference-computer"><RetroComputer/></div><div className="facts" aria-label="Event at a glance"><div className="fact-row fact-date"><span className="fact-line">30 DEC 2026</span><span className="fact-line">WEDNESDAY</span></div><div className="fact-row fact-location"><span className="fact-line">BMSIT&amp;M</span><span className="fact-line">BENGALURU</span></div><div className="fact-row fact-format"><span className="fact-line">EVENT FORMAT</span><span className="fact-value">ONLINE → LIVE</span></div></div></div></section>
+      <section className="hero" ref={heroRef} style={{'--tempo': 0.5}}><div className="hero-main"><div className="title-block"><div className="tag rv rv-wipe" style={{'--d': 260}}>E-CELL BMSIT&amp;M PRESENTS</div><div className="big-title rv rv-wipe" style={{'--d': 360}} ref={titleRef}><span className="hl-word rv rv-up" style={{'--d': 440}}>{'VENTURE'.split('').map((c,i)=><i key={i}>{c}</i>)}</span><b className="hl-word rv rv-up" style={{'--d': 540}}><i>X</i></b></div></div><div className="hero-text"><p className="rv rv-rise" style={{'--d': 820}}>A national stage for student founders to pitch their ventures directly to investors.</p><a className="black action rv rv-fade" style={{'--d': 920}} href="#about"><span data-scramble="true">EXPLORE EVENT</span><span>↗</span></a></div></div><div className="hero-bottom"><div className="visual reference-computer rv rv-fade" style={{'--d': 580}}><RetroComputer/></div><div className="facts" aria-label="Event at a glance"><div className="fact-row fact-date"><span className="fact-line rv rv-wipe" style={{'--d': 1000}} data-scramble="true">30 DEC 2026</span><span className="fact-line rv rv-wipe" style={{'--d': 1080}} data-scramble="true">WEDNESDAY</span></div><div className="fact-row fact-location"><span className="fact-line rv rv-wipe" style={{'--d': 1180}} data-scramble="true">BMSIT&amp;M</span><span className="fact-line rv rv-wipe" style={{'--d': 1260}} data-scramble="true">BENGALURU</span></div><div className="fact-row fact-format"><span className="fact-line rv rv-wipe" style={{'--d': 1360}} data-scramble="true">EVENT FORMAT</span><span className="fact-value rv rv-wipe" style={{'--d': 1440}} data-scramble="true">ONLINE → LIVE</span></div></div></div></section>
       <section className="about-section" id="about" aria-labelledby="about-title"><div className="about-panel"><div className="about-content"><h2 id="about-title">ABOUT<br/>VENTUREX</h2><p>VentureX brings promising startups and investors together. Submit your pitch online, then take your venture to the stage for a live investor presentation.</p></div><div className="about-art"><AsciiTentacles/></div></div><EventDetails/></section>
       <section className="why-section" id="why" aria-labelledby="why-title"><div className="why-heading"><h2 id="why-title">WHY<br/>PARTICIPATE?</h2><p>Show the people who can help move your venture forward what you are building and why it matters.</p></div><div className="why-composition"><div className="why-ribbons"><PixelRibbons/></div><div className="why-benefits"><article><div className="why-card-copy"><span>01 / PITCH</span><h3>Pitch to investors</h3><p>Present your venture to investors, show what makes it valuable, and make your vision stand out.</p></div><WhyCardArt variant="fan"/></article><article><div className="why-card-copy"><span>02 / LEARN</span><h3>Learn from experts</h3><p>Get feedback from experienced founders and investors, sharpen your strategy, and build valuable connections.</p></div><WhyCardArt variant="wave"/></article><article><div className="why-card-copy"><span>03 / GROW</span><h3>Find growth opportunities</h3><p>Show your business potential to investors, find the support you need, and take your venture further.</p></div><WhyCardArt variant="loop"/></article></div></div></section>
       <section className="timeline-section" id="timeline" aria-labelledby="timeline-title"><div className="section-head"><h2 id="timeline-title">EVENT<br/>TIMELINE</h2><p>30 DECEMBER 2026<br/>9:00 AM — 4:00 PM IST<br/>BMSIT&amp;M, YELAHANKA, BENGALURU</p></div><div className="timeline-list"><article><span>01</span><div><h3>Submit online</h3><p>Share your startup pitch and video demonstration for evaluation.</p></div><small>ROUND 1</small></article><article><span>02</span><div><h3>Get shortlisted</h3><p>Selected teams are invited to present in person.</p></div><small>SELECTION</small></article><article><span>03</span><div><h3>Pitch to investors</h3><p>Present your product, business model, and vision live at BMSIT&amp;M.</p></div><small>ROUND 2</small></article></div></section>

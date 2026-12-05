@@ -424,3 +424,18 @@ nav a:hover,nav a:focus-visible{color:#3154ff}
 @media(max-width:900px){header,header.is-open{padding:0 15px}.header-inner{border-color:#555}}
 
 @media(max-width:900px){.big-title{margin-top:0;width:100%;background:#dedede;font-size:clamp(60px,16.5vw,125px)}}
+
+.big-title>span,.big-title b{padding-top:.08em}
+
+/* Inspo page-load intro reveal primitives (razorpay.com/m/builders-day) */
+.hero{--ease:cubic-bezier(.16,1,.3,1);--ease-wipe:cubic-bezier(.76,0,.24,1);--t-wipe:calc(760ms * var(--tempo,1));--t-fade:calc(560ms * var(--tempo,1))}
+.rv{animation-duration:var(--t-wipe);animation-timing-function:var(--ease);animation-delay:calc(var(--d,0) * var(--tempo,1) * 1ms);animation-fill-mode:both}
+.rv-fade{animation-name:rv-fade;animation-duration:var(--t-fade)}
+.rv-wipe{animation-name:rv-wipe;animation-timing-function:var(--ease-wipe)}
+.rv-up{animation-name:rv-up;animation-timing-function:var(--ease-wipe)}
+.rv-rise{animation-name:rv-rise}
+@keyframes rv-fade{from{opacity:0}to{opacity:1}}
+@keyframes rv-wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes rv-up{from{clip-path:inset(115% 0 -15% 0)}to{clip-path:inset(0)}}
+@keyframes rv-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.rv{animation:none!important}}
