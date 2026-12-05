@@ -581,3 +581,16 @@ header nav a.nav-cta:hover::before,header nav a.nav-cta:focus-visible::before{tr
 @media(max-width:900px){.reference-computer .retro-computer{transform:none}.visual{height:clamp(330px,46vh,420px)}}
 
 @media(max-width:900px){.header-bar{border-bottom:1px dashed #555}}
+
+/* Mobile: place PixelRibbons in top-right corner of .why-section */
+@media(max-width:900px){
+  .why-section{position:relative}
+  .why-heading{position:relative;z-index:1;margin-bottom:24px}
+  .why-heading h2{font-size:clamp(42px,11.5vw,68px);padding-right:clamp(125px,36vw,185px)}
+  .why-heading p{padding-right:clamp(20px,8vw,48px)}
+  .why-ribbons{position:absolute;top:40px;right:14px;width:clamp(115px,33vw,175px);aspect-ratio:1;margin:0!important;z-index:0;pointer-events:none}
+}
+
+@media(max-width:900px){.timeline-list article:last-child{border-bottom:0}}
+
+.why-flow-pulse{opacity:.92;animation-play-state:running}

@@ -2,7 +2,7 @@ import React from 'react'
 
 const details = [
   {title: 'When & where', value: '30 December 2026', text: '9:00 AM – 4:00 PM IST', note: 'BMSIT&M · Yelahanka, Bengaluru'},
-  {title: 'Who can join', value: 'Teams of 3–4', text: 'Students from accredited colleges across India.', note: 'Cross-college teams · All domains'},
+  {title: 'Who can join', value: 'Solo Builders and Teams of 1-4', text: 'Students from accredited colleges across India.', note: 'Cross-college teams · All domains'},
   {title: 'How it works', value: 'Online to live', text: 'Submit your pitch and demo video. Shortlisted teams pitch to investors in person.', note: 'Free online round'},
 ]
 
