@@ -49,7 +49,7 @@ function RetroComputer(){
   const resetGame=()=>{score=0;paddle=112;ball={x:125,y:155,vx:1.7,vy:-2};bricks=Array.from({length:4},(_,row)=>Array.from({length:7},(_,col)=>({x:8+col*34,y:51+row*17,alive:true}))).flat();mode='game'};
   const pages={ABOUT:['A national stage for','student founders to pitch','directly to investors.'],TIMELINE:['01  SUBMIT ONLINE','02  GET SHORTLISTED','03  PITCH LIVE','30 DEC 2026 / BENGALURU'],FAQ:['Who can join?','Student founders with a','startup idea or venture.']};
   const navigate=()=>{const target=command==='ABOUT'?'about':command==='TIMELINE'?'timeline':'faqs';document.getElementById(target)?.scrollIntoView({behavior:'smooth'})};
-  const runCommand=raw=>{command=raw.trim().toUpperCase();input.value='';if(command==='GAME'){resetGame();input.blur();return}if(command==='REGISTER'){window.open('https://unstop.com/o/z50C9nJ?lb=8XwWIxhy&utm_medium=Share&utm_source=competitions&utm_campaign=Ecell-bmsitm','_blank','noopener,noreferrer');mode='menu';return}mode=pages[command]?'page':'menu'};
+  const runCommand=raw=>{command=raw.trim().toUpperCase();input.value='';if(command==='GAME'){resetGame();if(window.matchMedia('(pointer: coarse)').matches)input.blur();else input.focus({preventScroll:true});return}if(command==='REGISTER'){window.open('https://unstop.com/o/z50C9nJ?lb=8XwWIxhy&utm_medium=Share&utm_source=competitions&utm_campaign=Ecell-bmsitm','_blank','noopener,noreferrer');mode='menu';return}mode=pages[command]?'page':'menu'};
   const base=document.createElement('canvas');base.width=canvas.width;base.height=canvas.height;
   base.getContext('2d').drawImage(canvas,0,0);
   const screenOutline=new Path2D('M319 390 L578 372 582 574 335 602Z');
@@ -66,7 +66,7 @@ function RetroComputer(){
     ctx.font='11px monospace';ctx.fillStyle='#fff';ctx.fillText(`SCORE ${String(score).padStart(3,'0')}`,8,48);
     bricks.forEach(b=>{if(!b.alive)return;ctx.fillStyle='#aaa9cf';ctx.fillRect(b.x,b.y,29,11);ctx.fillStyle='#dedcff';ctx.fillRect(b.x,b.y,29,3)});
     ctx.fillStyle='#ff9d29';ctx.fillRect(ball.x-3,ball.y-3,6,6);ctx.fillRect(paddle-17,185,34,5);
-    ctx.fillStyle='#c5c2ff';ctx.font='9px monospace';ctx.fillText('DRAG SCREEN OR KEYBOARD',6,202);
+    ctx.fillStyle='#c5c2ff';ctx.font='9px monospace';ctx.fillText('ARROWS OR DRAG TO MOVE',6,202);
     if(mode!=='game'){ctx.fillStyle='#2100b8';ctx.fillRect(32,111,190,51);ctx.fillStyle='#fff';ctx.font='bold 13px monospace';ctx.fillText(mode==='won'?'YOU CLEARED IT!':'GAME OVER',63,132);ctx.font='9px monospace';ctx.fillText('TAP TO RETRY / MENU TO EXIT',43,150)}
    }else if(mode==='page'){
     ctx.font='12px monospace';ctx.fillStyle='#fff';pages[command].forEach((line,i)=>ctx.fillText(line,7,61+i*18));
