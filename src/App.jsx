@@ -409,8 +409,9 @@ export default function App() {
       <section className="faq" id="faqs"><h2>FREQUENTLY<br/>ASKED<br/>QUESTIONS</h2><div className="faq-list">{faq.map(([q,a],i)=><div className="faq-row" key={q}><button onClick={()=>setOpen(open===i?-1:i)} aria-expanded={open===i} aria-controls={`faq-answer-${i}`}><span>{q}</span><span className="faq-chevron" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></button><p id={`faq-answer-${i}`} hidden={open!==i}><b>A.</b> {a}</p></div>)}</div></section>
     </main>}
     <footer className="site-footer"><div className="footer-computer" aria-hidden="true"><RetroComputer/></div><div className="footer-column footer-brand"><h2 ref={footerBrandRef}>{'VENTUREX'.split('').map((c,i)=><span className="bd-ch" data-c={c} key={i}>{c}</span>)}</h2><p>A national stage for student founders to pitch their ventures to investors.</p><small>BY E-CELL BMSIT&amp;M</small>
-
-    </div><nav className="footer-column footer-links" aria-label="Footer"><h3>EXPLORE</h3><a href="#about" onClick={openSection('#about')}>About VentureX</a><a href="#why" onClick={openSection('#why')}>Why participate</a><a href="#timeline" onClick={openSection('#timeline')}>Event timeline</a><a href="#faqs" onClick={openSection('#faqs')}>FAQs</a><a href="/team" onClick={openTeam}>Team</a><a href={registrationUrl} target="_blank" rel="noopener noreferrer">Register now ↗</a></nav><div className="footer-column footer-event"><h3>LOCATION</h3><p>BMS Institute of Technology &amp; Management<br/>Yelahanka, Bengaluru</p><a href="https://maps.google.com/?q=BMS+Institute+of+Technology+and+Management+Yelahanka+Bengaluru" target="_blank" rel="noreferrer">View campus ↗</a>
+    </div>
+    <div className="footer-info">
+    <nav className="footer-column footer-links" aria-label="Footer"><h3>EXPLORE</h3><a href="#about" onClick={openSection('#about')}>About VentureX</a><a href="#why" onClick={openSection('#why')}>Why participate</a><a href="#timeline" onClick={openSection('#timeline')}>Event timeline</a><a href="#faqs" onClick={openSection('#faqs')}>FAQs</a><a href="/team" onClick={openTeam}>Team</a><a href={registrationUrl} target="_blank" rel="noopener noreferrer">Register now ↗</a></nav><div className="footer-column footer-event"><h3>LOCATION</h3><p>BMS Institute of Technology &amp; Management<br/>Yelahanka, Bengaluru</p><a href="https://maps.google.com/?q=BMS+Institute+of+Technology+and+Management+Yelahanka+Bengaluru" target="_blank" rel="noreferrer">View campus ↗</a>
           <div className="footer-social-links" role="group" aria-label="E-Cell social links">
             <a href="https://www.instagram.com/ecell.bmsit?igsh=dW56aGtuY3pnNTBl" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
               <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
@@ -427,6 +428,13 @@ export default function App() {
               <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
             </a>
           </div>
+    </div>
+      <section className="footer-contact" aria-labelledby="footer-contact-title">
+        <h3 id="footer-contact-title">CONTACT US</h3>
+        <a href="tel:+919141194259"><span>Vaibhav B</span><span>9141194259</span></a>
+        <a href="tel:+917975959500"><span>Gagan</span><span>7975959500</span></a>
+        <a href="tel:+919606295562"><span>Deepthi Jain</span><span>9606295562</span></a>
+      </section>
     </div></footer>
     <Analytics />
   </div>;
