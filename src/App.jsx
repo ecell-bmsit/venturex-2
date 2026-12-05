@@ -7,6 +7,7 @@ import EventDetails from './EventDetails.jsx';
 import PixelRibbons from './PixelRibbons.jsx';
 import WhyCardArt from './WhyCardArt.jsx';
 import TeamPage from './TeamPage.jsx';
+import { Analytics } from '@vercel/analytics/react';
 
 const HL_GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&*<>/\\|![](){}?+=';
 const HL_CFG = {span: 3, tick: 55, minHold: 320, maxHold: 900, cooldown: 420};
@@ -427,5 +428,6 @@ export default function App() {
             </a>
           </div>
     </div></footer>
+    <Analytics />
   </div>;
 }
