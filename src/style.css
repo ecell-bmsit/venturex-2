@@ -370,3 +370,57 @@ nav a:hover,nav a:focus-visible{color:#3154ff}
 
 .faq-chevron{display:inline-flex;align-items:center;justify-content:center;transition:transform 220ms ease}
 .faq-row button[aria-expanded='true'] .faq-chevron{transform:rotate(180deg)}
+
+/* Mobile responsiveness & touch-target optimizations */
+@media(max-width:900px){
+  header{height:auto;flex-wrap:wrap}
+  header .logo{width:100%;padding:12px 20px;font-size:32px}
+  header nav{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px dashed #565656}
+  header nav a,header nav a:not(.black){display:grid;place-items:center;min-height:44px;padding:8px 4px;font-size:12px;text-align:center;border-left:1px dashed #565656}
+  header nav a:first-child{border-left:0}
+  .hero-bottom .facts{min-height:0;display:flex;flex-direction:column;border-right:0}
+  .hero-bottom .facts .fact-row{position:static;height:auto;display:flex;flex-direction:column;padding:14px 0;border-top:0;border-bottom:1px dashed #333}
+  .hero-bottom .facts .fact-format{border-bottom:0}
+  .hero-bottom .facts .fact-line,.hero-bottom .facts .fact-value{position:static;height:auto;padding:9px 14px;font-size:clamp(16px,4.5vw,26px);line-height:1.15}
+  .hero-bottom .facts .fact-date .fact-line:first-child{width:68%;align-self:flex-start}
+  .hero-bottom .facts .fact-date .fact-line:last-child{width:85%;align-self:flex-end}
+  .hero-bottom .facts .fact-location .fact-line:first-child{width:79%;align-self:flex-end}
+  .hero-bottom .facts .fact-location .fact-line:last-child{width:85%;align-self:flex-start}
+  .hero-bottom .facts .fact-format .fact-line{width:56%;align-self:flex-end;padding-inline:14px}
+  .hero-bottom .facts .fact-format .fact-value{width:68%;align-self:flex-end}
+  .why-ribbons{margin-top:0!important}
+  .why-benefits article,.why-benefits article:last-of-type{min-height:290px;padding:26px 22px 155px}
+  .why-card-design{height:145px}
+  .site-footer .footer-links a,.site-footer .footer-event a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding:6px 0;margin:0}
+}
+@media(max-width:650px){
+  .about-detail{padding:20px;gap:14px}
+  .about-detail-top{min-height:0}
+}
+@media(max-width:560px){
+  header nav a,header nav a:last-child{display:grid;font-size:11px}
+}
+
+/* Inspo mobile navbar (razorpay.com/m/builders-day: 52px bar + hamburger -> full-height dashed drawer) */
+.header-inner{display:contents}
+.header-bar{display:contents}
+.menu-toggle{display:none}
+@media(max-width:900px){
+  header{height:52px;padding:0 10px;border-bottom:0;background:#f8f8f5;display:flex;align-items:stretch}
+  header.is-open{height:100svh;flex-direction:column}
+  .header-inner{display:flex;flex-direction:column;width:100%;flex:1;border-left:1px dashed #353535;border-right:1px dashed #353535}
+  header.is-open .header-inner{border-top:1px dashed #353535}
+  .header-bar{display:flex;align-items:center;justify-content:space-between;width:100%;height:52px;flex:none}
+  header .logo{width:auto;padding:0 0 0 13px;font-size:28px;letter-spacing:.05em}
+  .menu-toggle{display:inline-flex;align-items:center;justify-content:flex-end;min-width:44px;min-height:44px;padding:0 13px 0 0;background:none;border:0;color:#161616;cursor:pointer}
+  header nav{display:none;width:100%;margin-top:10px;padding:0 0 12px;border-top:0;grid-template-columns:none}
+  header nav.is-open{display:flex;flex-direction:column}
+  header nav a,header nav a:not(.black),header nav a:last-child{display:flex;align-items:center;justify-content:flex-start;width:100%;height:60px;min-height:60px;padding:0 0 0 12px;border-left:0;border-top:1px dashed #353535;font:500 15px/1 LilGrotesk,sans-serif;letter-spacing:.02em;text-align:left}
+  header nav a:last-child{border-bottom:1px dashed #353535}
+}
+
+.big-title b{background:#dedede;color:inherit;font-weight:400}
+
+@media(max-width:900px){header,header.is-open{padding:0 15px}.header-inner{border-color:#555}}
+
+@media(max-width:900px){.big-title{margin-top:0;width:100%;background:#dedede;font-size:clamp(60px,16.5vw,125px)}}

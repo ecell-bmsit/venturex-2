@@ -235,6 +235,7 @@ const faq = [
 
 export default function App() {
   const [open, setOpen] = useState(-1);
+  const [menuOpen, setMenuOpen] = useState(false);
   const titleRef = useRef(null);
   const footerBrandRef = useRef(null);
 
@@ -242,7 +243,24 @@ export default function App() {
   useFooterScramble(footerBrandRef);
 
   return <div className="page">
-    <header><a className="logo" href="#top">VENTURE<span>X</span></a><nav><a href="#about">ABOUT</a><a href="#why">WHY PARTICIPATE</a><a href="#timeline">TIMELINE</a><a href="#faqs">FAQs</a></nav></header>
+    <header className={menuOpen ? 'is-open' : ''}>
+      <div className="header-inner">
+        <div className="header-bar">
+          <a className="logo" href="#top" onClick={() => setMenuOpen(false)}>VENTURE<span>X</span></a>
+          <button type="button" className="menu-toggle" aria-expanded={menuOpen} aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'} onClick={() => setMenuOpen((v) => !v)}>
+            {menuOpen
+              ? <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+              : <svg width="18" height="13" viewBox="0 0 18 13" fill="currentColor" aria-hidden="true"><rect width="18" height="2"/><rect y="5.5" width="18" height="2"/><rect y="11" width="18" height="2"/></svg>}
+          </button>
+        </div>
+        <nav className={menuOpen ? 'is-open' : ''}>
+          <a href="#about" onClick={() => setMenuOpen(false)}>ABOUT</a>
+          <a href="#why" onClick={() => setMenuOpen(false)}>WHY PARTICIPATE</a>
+          <a href="#timeline" onClick={() => setMenuOpen(false)}>TIMELINE</a>
+          <a href="#faqs" onClick={() => setMenuOpen(false)}>FAQs</a>
+        </nav>
+      </div>
+    </header>
     <main id="top">
       <section className="hero"><div className="hero-main"><div className="title-block"><div className="tag">E-CELL BMSIT&amp;M PRESENTS</div><div className="big-title" ref={titleRef}><span className="hl-word">{'VENTURE'.split('').map((c,i)=><i key={i}>{c}</i>)}</span><b className="hl-word"><i>X</i></b></div></div><div className="hero-text"><p>A national stage for student founders to pitch their ventures directly to investors.</p><a className="black action" href="#about"><span>EXPLORE EVENT</span><span>↗</span></a></div></div><div className="hero-bottom"><div className="visual reference-computer"><RetroComputer/></div><div className="facts" aria-label="Event at a glance"><div className="fact-row fact-date"><span className="fact-line">30 DEC 2026</span><span className="fact-line">WEDNESDAY</span></div><div className="fact-row fact-location"><span className="fact-line">BMSIT&amp;M</span><span className="fact-line">BENGALURU</span></div><div className="fact-row fact-format"><span className="fact-line">EVENT FORMAT</span><span className="fact-value">ONLINE → LIVE</span></div></div></div></section>
       <section className="about-section" id="about" aria-labelledby="about-title"><div className="about-panel"><div className="about-content"><h2 id="about-title">ABOUT<br/>VENTUREX</h2><p>VentureX brings promising startups and investors together. Submit your pitch online, then take your venture to the stage for a live investor presentation.</p></div><div className="about-art"><AsciiTentacles/></div></div><EventDetails/></section>
