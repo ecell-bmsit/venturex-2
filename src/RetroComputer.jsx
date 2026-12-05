@@ -47,28 +47,30 @@ function RetroComputer(){
   const input=inputRef.current;
   let mode='menu', command='', score=0, paddle=112, ball={x:125,y:155,vx:1.7,vy:-2}, bricks=[];
   const resetGame=()=>{score=0;paddle=112;ball={x:125,y:155,vx:1.7,vy:-2};bricks=Array.from({length:4},(_,row)=>Array.from({length:7},(_,col)=>({x:8+col*34,y:51+row*17,alive:true}))).flat();mode='game'};
-  const pages={ABOUT:['A national stage for','student founders to pitch','directly to investors.'],TIMELINE:['01  SUBMIT ONLINE','02  GET SHORTLISTED','03  PITCH LIVE','30 DEC 2026 / BENGALURU'],FAQ:['Who can join?','Student founders with a','startup idea or venture.'],HELP:['TYPE A COMMAND + ENTER','ABOUT  TIMELINE  FAQ','GAME   REGISTER  HELP','ESC RETURNS TO MENU']};
+  const pages={ABOUT:['A national stage for','student founders to pitch','directly to investors.'],TIMELINE:['01  SUBMIT ONLINE','02  GET SHORTLISTED','03  PITCH LIVE','30 DEC 2026 / BENGALURU'],FAQ:['Who can join?','Student founders with a','startup idea or venture.']};
   const navigate=()=>{const target=command==='ABOUT'?'about':command==='TIMELINE'?'timeline':'faqs';document.getElementById(target)?.scrollIntoView({behavior:'smooth'})};
-  const runCommand=raw=>{command=raw.trim().toUpperCase();input.value='';if(command==='GAME'){resetGame();return}if(command==='REGISTER'){window.open('https://unstop.com/o/z50C9nJ?lb=8XwWIxhy&utm_medium=Share&utm_source=competitions&utm_campaign=Ecell-bmsitm','_blank','noopener,noreferrer');mode='menu';return}mode=pages[command]?'page':'menu'};
+  const runCommand=raw=>{command=raw.trim().toUpperCase();input.value='';if(command==='GAME'){resetGame();input.blur();return}if(command==='REGISTER'){window.open('https://unstop.com/o/z50C9nJ?lb=8XwWIxhy&utm_medium=Share&utm_source=competitions&utm_campaign=Ecell-bmsitm','_blank','noopener,noreferrer');mode='menu';return}mode=pages[command]?'page':'menu'};
   const base=document.createElement('canvas');base.width=canvas.width;base.height=canvas.height;
   base.getContext('2d').drawImage(canvas,0,0);
   const screenOutline=new Path2D('M319 390 L578 372 582 574 335 602Z');
+  let dragPointer=null;
   const render=()=>{
    ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(base,0,0);ctx.restore();
    ctx.save();ctx.clip(screenOutline);ctx.fillStyle='#2100b8';ctx.fillRect(310,360,290,260);
    ctx.transform(1,-.075,.055,1,330,400);ctx.fillStyle='#fff';ctx.font='bold 13px monospace';ctx.fillText('VENTUREX OS',6,12);
-   ctx.font='10px monospace';ctx.fillStyle='#c5c2ff';ctx.fillText(mode==='game'?'BRICK BREAKER  /  ESC TO EXIT':mode==='page'?`${command}  /  ESC TO MENU`:'TYPE A COMMAND + ENTER',6,29);ctx.fillRect(6,37,224,1);
+   ctx.font='10px monospace';ctx.fillStyle='#c5c2ff';ctx.fillText(mode==='game'?'BRICK BREAKER':mode==='page'?`${command}  /  ESC TO MENU`:'TYPE A COMMAND + ENTER',6,29);ctx.fillRect(6,37,224,1);
+   if(mode!=='menu'){ctx.fillStyle='#fff';ctx.font='bold 10px monospace';ctx.fillText('[MENU]',195,12)}
    if(mode==='game'||mode==='lost'||mode==='won'){
     ctx.font='11px monospace';ctx.fillStyle='#fff';ctx.fillText(`SCORE ${String(score).padStart(3,'0')}`,8,48);
     bricks.forEach(b=>{if(!b.alive)return;ctx.fillStyle='#aaa9cf';ctx.fillRect(b.x,b.y,29,11);ctx.fillStyle='#dedcff';ctx.fillRect(b.x,b.y,29,3)});
     ctx.fillStyle='#ff9d29';ctx.fillRect(ball.x-3,ball.y-3,6,6);ctx.fillRect(paddle-17,185,34,5);
-    ctx.fillStyle='#c5c2ff';ctx.font='9px monospace';ctx.fillText('MOVE: ARROWS / MOUSE',6,202);
-    if(mode!=='game'){ctx.fillStyle='#2100b8';ctx.fillRect(32,111,190,51);ctx.fillStyle='#fff';ctx.font='bold 13px monospace';ctx.fillText(mode==='won'?'YOU CLEARED IT!':'GAME OVER',63,132);ctx.font='9px monospace';ctx.fillText('ENTER RETRY / ESC MENU',56,150)}
+    ctx.fillStyle='#c5c2ff';ctx.font='9px monospace';ctx.fillText('DRAG SCREEN TO MOVE',6,202);
+    if(mode!=='game'){ctx.fillStyle='#2100b8';ctx.fillRect(32,111,190,51);ctx.fillStyle='#fff';ctx.font='bold 13px monospace';ctx.fillText(mode==='won'?'YOU CLEARED IT!':'GAME OVER',63,132);ctx.font='9px monospace';ctx.fillText('TAP TO RETRY / MENU TO EXIT',43,150)}
    }else if(mode==='page'){
     ctx.font='12px monospace';ctx.fillStyle='#fff';pages[command].forEach((line,i)=>ctx.fillText(line,7,61+i*18));
-    if(command!=='HELP'){ctx.fillStyle='#c5c2ff';ctx.font='10px monospace';ctx.fillText('ENTER: VIEW SECTION',7,174)}
+    ctx.fillStyle='#c5c2ff';ctx.font='10px monospace';ctx.fillText('ENTER: VIEW SECTION',7,174)
    }else{
-    ctx.font='12px monospace';ctx.fillStyle='#fff';['> ABOUT      > TIMELINE','> FAQ        > REGISTER','> GAME       > HELP'].forEach((line,i)=>ctx.fillText(line,7,63+i*24));
+    ctx.font='12px monospace';ctx.fillStyle='#fff';['> ABOUT      > TIMELINE','> FAQ        > REGISTER','> GAME'].forEach((line,i)=>ctx.fillText(line,7,63+i*24));
     ctx.fillStyle='#c5c2ff';ctx.font='10px monospace';ctx.fillText('BREAK BRICKS. PITCH BIG.',7,153);
     ctx.fillText('> '+input.value.slice(-23),7,181);
     if(document.activeElement===input&&Math.floor(Date.now()/550)%2===0){ctx.fillStyle='#fff';ctx.fillRect(19+Math.min(input.value.length,23)*6,170,6,13)}
@@ -76,7 +78,7 @@ function RetroComputer(){
    ctx.restore();
   };
   const onInput=()=>{input.value=input.value.replace(/[^a-zA-Z]/g,'').slice(0,12).toUpperCase();render()};
-  const onKey=e=>{if(e.key==='Escape'){mode='menu';input.value='';render()}else if(e.key==='Enter'){e.preventDefault();if(mode==='menu')runCommand(input.value);else if(mode==='page'){if(command!=='HELP')navigate();mode='menu'}else if(mode==='lost'||mode==='won')resetGame();render()}else if(mode==='game'&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();paddle=Math.max(23,Math.min(228,paddle+(e.key==='ArrowLeft'?-18:18)))}};
+  const onKey=e=>{if(e.key==='Escape'){mode='menu';input.value='';render()}else if(e.key==='Enter'){e.preventDefault();if(mode==='menu')runCommand(input.value);else if(mode==='page'){navigate();mode='menu'}else if(mode==='lost'||mode==='won')resetGame();render()}else if(mode==='game'&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();paddle=Math.max(23,Math.min(228,paddle+(e.key==='ArrowLeft'?-18:18)))}};
   const onPointer=e=>{
    const rect=canvas.getBoundingClientRect();
    const scale=Math.min(rect.width/canvas.width,rect.height/canvas.height);
@@ -85,23 +87,26 @@ function RetroComputer(){
    if(!s.isPointInPath(screenOutline,x,y))return;
    // Keep the canvas's default pointer action from blurring the text field.
    e.preventDefault();
-   input.focus({preventScroll:true});
+   if(mode!=='menu'&&x>=525&&x<=580&&y>=380&&y<=422){mode='menu';dragPointer=null;input.value='';input.blur();render();return}
    if(mode==='menu'){
     const sy=y-400, sx=x-330;
     const row=Math.round((sy-63)/24);
     if(sx>=0&&sx<245&&row>=0&&row<3&&Math.abs(sy-(63+row*24))<12){
-     const choices=[['ABOUT','TIMELINE'],['FAQ','REGISTER'],['GAME','HELP']];runCommand(choices[row][sx<120?0:1]);
+     const choices=[['ABOUT','TIMELINE'],['FAQ','REGISTER'],['GAME']];const selected=choices[row][sx<120?0:1];if(selected)runCommand(selected);
     }
-   }
+    if(mode==='menu')input.focus({preventScroll:true});
+   }else if(mode==='lost'||mode==='won')resetGame();
+   else if(mode==='game'){dragPointer=e.pointerId;canvas.setPointerCapture(e.pointerId);paddle=Math.max(23,Math.min(228,x-330));if(e.pointerType==='mouse')input.focus({preventScroll:true})}
    render();
   };
-  const onMove=e=>{if(mode!=='game')return;const rect=canvas.getBoundingClientRect();const scale=Math.min(rect.width/canvas.width,rect.height/canvas.height);const x=(e.clientX-rect.left-(rect.width-canvas.width*scale)/2)/scale/1.5;paddle=Math.max(23,Math.min(228,x-330))};
+  const onMove=e=>{if(mode!=='game'||dragPointer!==e.pointerId)return;const rect=canvas.getBoundingClientRect();const scale=Math.min(rect.width/canvas.width,rect.height/canvas.height);const x=(e.clientX-rect.left-(rect.width-canvas.width*scale)/2)/scale/1.5;paddle=Math.max(23,Math.min(228,x-330));render()};
+  const onPointerUp=e=>{if(dragPointer===e.pointerId)dragPointer=null};
   const tick=()=>{if(mode==='game'&&ball.vy!==0){ball.x+=ball.vx;ball.y+=ball.vy;if(ball.x<7||ball.x>243)ball.vx*=-1;if(ball.y<46)ball.vy=Math.abs(ball.vy);if(ball.y>181&&ball.y<191&&Math.abs(ball.x-paddle)<21){ball.vy=-Math.abs(ball.vy);ball.vx+=(ball.x-paddle)*.025}if(ball.y>207){ball.vy=0;mode='lost'}for(const b of bricks){if(b.alive&&ball.x>b.x-3&&ball.x<b.x+32&&ball.y>b.y-3&&ball.y<b.y+14){b.alive=false;ball.vy*=-1;score+=10;break}}if(bricks.every(b=>!b.alive)){ball.vy=0;mode='won'}}render()};
-  canvas.addEventListener('pointerdown',onPointer);canvas.addEventListener('pointermove',onMove);input.addEventListener('input',onInput);input.addEventListener('keydown',onKey);
+  canvas.addEventListener('pointerdown',onPointer);canvas.addEventListener('pointermove',onMove);canvas.addEventListener('pointerup',onPointerUp);canvas.addEventListener('pointercancel',onPointerUp);input.addEventListener('input',onInput);input.addEventListener('keydown',onKey);
   const timer=window.setInterval(tick,32);render();
-  return ()=>{clearInterval(timer);canvas.removeEventListener('pointerdown',onPointer);canvas.removeEventListener('pointermove',onMove);input.removeEventListener('input',onInput);input.removeEventListener('keydown',onKey)};
+  return ()=>{clearInterval(timer);canvas.removeEventListener('pointerdown',onPointer);canvas.removeEventListener('pointermove',onMove);canvas.removeEventListener('pointerup',onPointerUp);canvas.removeEventListener('pointercancel',onPointerUp);input.removeEventListener('input',onInput);input.removeEventListener('keydown',onKey)};
  },[])
- return <><canvas ref={ref} className="retro-computer" aria-hidden="true"/><textarea ref={inputRef} className="computer-input" aria-label="VentureX computer. Type ABOUT, TIMELINE, FAQ, REGISTER, GAME, or HELP and press Enter. Use arrow keys to move in the game; Escape returns to the menu." spellCheck="false" maxLength={12}/></>
+ return <><canvas ref={ref} className="retro-computer" aria-hidden="true"/><textarea ref={inputRef} className="computer-input" aria-label="VentureX computer. Type ABOUT, TIMELINE, FAQ, REGISTER, or GAME and press Enter. Drag inside the blue game screen to move the paddle; Escape returns to the menu." spellCheck="false" maxLength={12}/></>
 }
 
 export default RetroComputer;

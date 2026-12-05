@@ -315,7 +315,8 @@ export default function App() {
   useFooterScramble(footerBrandRef);
 
   useEffect(() => {
-    const sync = () => setIsTeam(window.location.hash === '#/team' || window.location.pathname === '/team');
+    if (window.location.hash === '#/team') window.history.replaceState(null, '', '/team');
+    const sync = () => setIsTeam(window.location.pathname === '/team');
     window.addEventListener('hashchange', sync);
     window.addEventListener('popstate', sync);
     return () => {
@@ -327,7 +328,7 @@ export default function App() {
   const openTeam = (e) => {
     e.preventDefault();
     setMenuOpen(false);
-    if (window.location.hash !== '#/team') window.location.hash = '#/team';
+    if (window.location.pathname !== '/team') window.history.pushState(null, '', '/team');
     setIsTeam(true);
     window.scrollTo({top: 0, behavior: 'auto'});
   };
@@ -336,7 +337,7 @@ export default function App() {
     e.preventDefault();
     setMenuOpen(false);
     if (isTeam) {
-      if (window.location.hash === '#/team') window.location.hash = id;
+      window.history.pushState(null, '', `/${id}`);
       setIsTeam(false);
       requestAnimationFrame(() => {
         requestAnimationFrame(() => {
@@ -364,7 +365,7 @@ export default function App() {
           <a href="#why" onClick={openSection('#why')}>WHY PARTICIPATE</a>
           <a href="#timeline" onClick={openSection('#timeline')}>TIMELINE</a>
           <a href="#faqs" onClick={openSection('#faqs')}>FAQs</a>
-          <a href="#/team" className={isTeam ? 'is-active' : ''} onClick={openTeam}>TEAM</a>
+          <a href="/team" className={isTeam ? 'is-active' : ''} onClick={openTeam}>TEAM</a>
           <a href={registrationUrl} target="_blank" rel="noopener noreferrer" className="black nav-cta" onClick={() => setMenuOpen(false)}><span>REGISTER NOW</span></a>
         </nav>
       </div>
@@ -376,6 +377,6 @@ export default function App() {
       <section className="timeline-section" id="timeline" aria-labelledby="timeline-title"><div className="section-head"><h2 id="timeline-title">EVENT<br/>TIMELINE</h2><p>30 DECEMBER 2026<br/>9:00 AM — 4:00 PM IST<br/>BMSIT&amp;M, YELAHANKA, BENGALURU</p></div><div className="timeline-list"><article><span>01</span><div><h3>Submit online</h3><p>Share your startup pitch and video demonstration for evaluation.</p></div><small>ROUND 1</small></article><article><span>02</span><div><h3>Get shortlisted</h3><p>Selected teams are invited to present in person.</p></div><small>SELECTION</small></article><article><span>03</span><div><h3>Pitch to investors</h3><p>Present your product, business model, and vision live at BMSIT&amp;M.</p></div><small>ROUND 2</small></article></div></section>
       <section className="faq" id="faqs"><h2>FREQUENTLY<br/>ASKED<br/>QUESTIONS</h2><div className="faq-list">{faq.map(([q,a],i)=><div className="faq-row" key={q}><button onClick={()=>setOpen(open===i?-1:i)} aria-expanded={open===i} aria-controls={`faq-answer-${i}`}><span>{q}</span><span className="faq-chevron" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></button>{open===i&&<p id={`faq-answer-${i}`}><b>A.</b> {a}</p>}</div>)}</div></section>
     </main>}
-    <footer className="site-footer"><div className="footer-computer" aria-hidden="true"><RetroComputer/></div><div className="footer-column footer-brand"><h2 ref={footerBrandRef}>{'VENTUREX'.split('').map((c,i)=><span className="bd-ch" data-c={c} key={i}>{c}</span>)}</h2><p>A national stage for student founders to pitch their ventures to investors.</p><small>BY E-CELL BMSIT&amp;M</small></div><nav className="footer-column footer-links" aria-label="Footer"><h3>EXPLORE</h3><a href="#about" onClick={openSection('#about')}>About VentureX</a><a href="#why" onClick={openSection('#why')}>Why participate</a><a href="#timeline" onClick={openSection('#timeline')}>Event timeline</a><a href="#faqs" onClick={openSection('#faqs')}>FAQs</a><a href="#/team" onClick={openTeam}>Team</a><a href={registrationUrl} target="_blank" rel="noopener noreferrer">Register now ↗</a></nav><div className="footer-column footer-event"><h3>LOCATION</h3><p>BMS Institute of Technology &amp; Management<br/>Yelahanka, Bengaluru</p><a href="https://maps.google.com/?q=BMS+Institute+of+Technology+and+Management+Yelahanka+Bengaluru" target="_blank" rel="noreferrer">View campus ↗</a></div></footer>
+    <footer className="site-footer"><div className="footer-computer" aria-hidden="true"><RetroComputer/></div><div className="footer-column footer-brand"><h2 ref={footerBrandRef}>{'VENTUREX'.split('').map((c,i)=><span className="bd-ch" data-c={c} key={i}>{c}</span>)}</h2><p>A national stage for student founders to pitch their ventures to investors.</p><small>BY E-CELL BMSIT&amp;M</small></div><nav className="footer-column footer-links" aria-label="Footer"><h3>EXPLORE</h3><a href="#about" onClick={openSection('#about')}>About VentureX</a><a href="#why" onClick={openSection('#why')}>Why participate</a><a href="#timeline" onClick={openSection('#timeline')}>Event timeline</a><a href="#faqs" onClick={openSection('#faqs')}>FAQs</a><a href="/team" onClick={openTeam}>Team</a><a href={registrationUrl} target="_blank" rel="noopener noreferrer">Register now ↗</a></nav><div className="footer-column footer-event"><h3>LOCATION</h3><p>BMS Institute of Technology &amp; Management<br/>Yelahanka, Bengaluru</p><a href="https://maps.google.com/?q=BMS+Institute+of+Technology+and+Management+Yelahanka+Bengaluru" target="_blank" rel="noreferrer">View campus ↗</a></div></footer>
   </div>;
 }
