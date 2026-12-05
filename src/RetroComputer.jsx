@@ -53,7 +53,9 @@ function RetroComputer(){
   const base=document.createElement('canvas');base.width=canvas.width;base.height=canvas.height;
   base.getContext('2d').drawImage(canvas,0,0);
   const screenOutline=new Path2D('M319 390 L578 372 582 574 335 602Z');
-  let dragPointer=null;
+  const keyboardDragArea=new Path2D('M260 690 L745 640 L930 845 L430 990Z');
+  let dragPointer=null, dragArea='screen';
+  const setPaddleFromX=(x,area)=>{paddle=Math.max(23,Math.min(228,area==='keyboard'?23+(x-300)/550*205:x-330))};
   const render=()=>{
    ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(base,0,0);ctx.restore();
    ctx.save();ctx.clip(screenOutline);ctx.fillStyle='#2100b8';ctx.fillRect(310,360,290,260);
@@ -64,7 +66,7 @@ function RetroComputer(){
     ctx.font='11px monospace';ctx.fillStyle='#fff';ctx.fillText(`SCORE ${String(score).padStart(3,'0')}`,8,48);
     bricks.forEach(b=>{if(!b.alive)return;ctx.fillStyle='#aaa9cf';ctx.fillRect(b.x,b.y,29,11);ctx.fillStyle='#dedcff';ctx.fillRect(b.x,b.y,29,3)});
     ctx.fillStyle='#ff9d29';ctx.fillRect(ball.x-3,ball.y-3,6,6);ctx.fillRect(paddle-17,185,34,5);
-    ctx.fillStyle='#c5c2ff';ctx.font='9px monospace';ctx.fillText('DRAG SCREEN TO MOVE',6,202);
+    ctx.fillStyle='#c5c2ff';ctx.font='9px monospace';ctx.fillText('DRAG SCREEN OR KEYBOARD',6,202);
     if(mode!=='game'){ctx.fillStyle='#2100b8';ctx.fillRect(32,111,190,51);ctx.fillStyle='#fff';ctx.font='bold 13px monospace';ctx.fillText(mode==='won'?'YOU CLEARED IT!':'GAME OVER',63,132);ctx.font='9px monospace';ctx.fillText('TAP TO RETRY / MENU TO EXIT',43,150)}
    }else if(mode==='page'){
     ctx.font='12px monospace';ctx.fillStyle='#fff';pages[command].forEach((line,i)=>ctx.fillText(line,7,61+i*18));
@@ -84,10 +86,12 @@ function RetroComputer(){
    const scale=Math.min(rect.width/canvas.width,rect.height/canvas.height);
    const x=(e.clientX-rect.left-(rect.width-canvas.width*scale)/2)/scale/1.5;
    const y=(e.clientY-rect.top-(rect.height-canvas.height*scale)/2)/scale/1.5+170;
-   if(!s.isPointInPath(screenOutline,x,y))return;
+   const onScreen=s.isPointInPath(screenOutline,x,y);
+   const onKeyboard=mode==='game'&&s.isPointInPath(keyboardDragArea,x,y);
+   if(!onScreen&&!onKeyboard)return;
    // Keep the canvas's default pointer action from blurring the text field.
    e.preventDefault();
-   if(mode!=='menu'&&x>=525&&x<=580&&y>=380&&y<=422){mode='menu';dragPointer=null;input.value='';input.blur();render();return}
+   if(onScreen&&mode!=='menu'&&x>=525&&x<=580&&y>=380&&y<=422){mode='menu';dragPointer=null;input.value='';input.blur();render();return}
    if(mode==='menu'){
     const sy=y-400, sx=x-330;
     const row=Math.round((sy-63)/24);
@@ -96,17 +100,17 @@ function RetroComputer(){
     }
     if(mode==='menu')input.focus({preventScroll:true});
    }else if(mode==='lost'||mode==='won')resetGame();
-   else if(mode==='game'){dragPointer=e.pointerId;canvas.setPointerCapture(e.pointerId);paddle=Math.max(23,Math.min(228,x-330));if(e.pointerType==='mouse')input.focus({preventScroll:true})}
+   else if(mode==='game'){dragPointer=e.pointerId;dragArea=onKeyboard?'keyboard':'screen';canvas.setPointerCapture(e.pointerId);setPaddleFromX(x,dragArea);if(e.pointerType==='mouse')input.focus({preventScroll:true})}
    render();
   };
-  const onMove=e=>{if(mode!=='game'||dragPointer!==e.pointerId)return;const rect=canvas.getBoundingClientRect();const scale=Math.min(rect.width/canvas.width,rect.height/canvas.height);const x=(e.clientX-rect.left-(rect.width-canvas.width*scale)/2)/scale/1.5;paddle=Math.max(23,Math.min(228,x-330));render()};
+  const onMove=e=>{if(mode!=='game'||dragPointer!==e.pointerId)return;const rect=canvas.getBoundingClientRect();const scale=Math.min(rect.width/canvas.width,rect.height/canvas.height);const x=(e.clientX-rect.left-(rect.width-canvas.width*scale)/2)/scale/1.5;setPaddleFromX(x,dragArea);render()};
   const onPointerUp=e=>{if(dragPointer===e.pointerId)dragPointer=null};
   const tick=()=>{if(mode==='game'&&ball.vy!==0){ball.x+=ball.vx;ball.y+=ball.vy;if(ball.x<7||ball.x>243)ball.vx*=-1;if(ball.y<46)ball.vy=Math.abs(ball.vy);if(ball.y>181&&ball.y<191&&Math.abs(ball.x-paddle)<21){ball.vy=-Math.abs(ball.vy);ball.vx+=(ball.x-paddle)*.025}if(ball.y>207){ball.vy=0;mode='lost'}for(const b of bricks){if(b.alive&&ball.x>b.x-3&&ball.x<b.x+32&&ball.y>b.y-3&&ball.y<b.y+14){b.alive=false;ball.vy*=-1;score+=10;break}}if(bricks.every(b=>!b.alive)){ball.vy=0;mode='won'}}render()};
   canvas.addEventListener('pointerdown',onPointer);canvas.addEventListener('pointermove',onMove);canvas.addEventListener('pointerup',onPointerUp);canvas.addEventListener('pointercancel',onPointerUp);input.addEventListener('input',onInput);input.addEventListener('keydown',onKey);
   const timer=window.setInterval(tick,32);render();
   return ()=>{clearInterval(timer);canvas.removeEventListener('pointerdown',onPointer);canvas.removeEventListener('pointermove',onMove);canvas.removeEventListener('pointerup',onPointerUp);canvas.removeEventListener('pointercancel',onPointerUp);input.removeEventListener('input',onInput);input.removeEventListener('keydown',onKey)};
  },[])
- return <><canvas ref={ref} className="retro-computer" aria-hidden="true"/><textarea ref={inputRef} className="computer-input" aria-label="VentureX computer. Type ABOUT, TIMELINE, FAQ, REGISTER, or GAME and press Enter. Drag inside the blue game screen to move the paddle; Escape returns to the menu." spellCheck="false" maxLength={12}/></>
+ return <><canvas ref={ref} className="retro-computer" aria-hidden="true"/><textarea ref={inputRef} className="computer-input" aria-label="VentureX computer. Type ABOUT, TIMELINE, FAQ, REGISTER, or GAME and press Enter. Drag on the blue game screen or keyboard illustration to move the paddle; Escape returns to the menu." spellCheck="false" maxLength={12}/></>
 }
 
 export default RetroComputer;
