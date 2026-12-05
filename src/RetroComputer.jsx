@@ -45,71 +45,63 @@ function RetroComputer(){
   ['M319 390 L578 372 582 574 335 602Z','M574 208 L615 214 562 348Z','M718 225 L750 226 727 361 624 327 597 351 615 305 699 327Z','M85 619 L270 609 90 649Z','M77 844 L159 708 279 720 322 626 287 750 189 746 130 864Z','M345 656 L355 883 323 884Z'].forEach(p=>ctx.fill(new Path2D(p)));
 
   const input=inputRef.current;
+  let mode='menu', command='', score=0, paddle=112, ball={x:125,y:155,vx:1.7,vy:-2}, bricks=[];
+  const resetGame=()=>{score=0;paddle=112;ball={x:125,y:155,vx:1.7,vy:-2};bricks=Array.from({length:4},(_,row)=>Array.from({length:7},(_,col)=>({x:8+col*34,y:51+row*17,alive:true}))).flat();mode='game'};
+  const pages={ABOUT:['A national stage for','student founders to pitch','directly to investors.'],TIMELINE:['01  SUBMIT ONLINE','02  GET SHORTLISTED','03  PITCH LIVE','30 DEC 2026 / BENGALURU'],FAQ:['Who can join?','Student founders with a','startup idea or venture.'],HELP:['TYPE A COMMAND + ENTER','ABOUT  TIMELINE  FAQ','GAME   REGISTER  HELP','ESC RETURNS TO MENU']};
+  const navigate=()=>{const target=command==='ABOUT'?'about':command==='TIMELINE'?'timeline':'faqs';document.getElementById(target)?.scrollIntoView({behavior:'smooth'})};
+  const runCommand=raw=>{command=raw.trim().toUpperCase();input.value='';if(command==='GAME'){resetGame();return}if(command==='REGISTER'){window.open('https://unstop.com/o/z50C9nJ?lb=8XwWIxhy&utm_medium=Share&utm_source=competitions&utm_campaign=Ecell-bmsitm','_blank','noopener,noreferrer');mode='menu';return}mode=pages[command]?'page':'menu'};
   const base=document.createElement('canvas');base.width=canvas.width;base.height=canvas.height;
   base.getContext('2d').drawImage(canvas,0,0);
-  const rows=[['1','2','3','4','5','6','7','8','9','0','-','=','Backspace'],['Tab','q','w','e','r','t','y','u','i','o','p','[',']'],['Caps','a','s','d','f','g','h','j','k','l',';','Enter'],['Shift','z','x','c','v','b','n','m',',','.','/','Shift'],['Ctrl','Alt','Space','Left','Right']];
-  const keys=[];
-  rows.forEach((row,r)=>{
-   const widths=row.map(k=>k==='Space'?7:k==='Backspace'||k==='Enter'||k==='Shift'?1.6:1);
-   const total=widths.reduce((a,b)=>a+b,0);let x=0;
-   row.forEach((label,i)=>{const w=widths[i]/total*420;keys.push({label,x,y:r*30,w:w-3,h:25});x+=w});
-  });
-  const active=new Map();let caps=false,shift=false;
-  const normalize=k=>({' ':'Space',ArrowLeft:'Left',ArrowRight:'Right',Control:'Ctrl',CapsLock:'Caps'}[k]||k.toLowerCase());
   const screenOutline=new Path2D('M319 390 L578 372 582 574 335 602Z');
   const render=()=>{
    ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(base,0,0);ctx.restore();
    ctx.save();ctx.clip(screenOutline);ctx.fillStyle='#2100b8';ctx.fillRect(310,360,290,260);
    ctx.transform(1,-.075,.055,1,330,400);ctx.fillStyle='#fff';ctx.font='bold 13px monospace';ctx.fillText('VENTUREX OS',6,12);
-   ctx.font='10px monospace';ctx.fillStyle='#c5c2ff';ctx.fillText('CLICK SCREEN & TYPE YOUR IDEA',6,29);ctx.fillRect(6,37,224,1);
-   const value=input.value||'Your next big idea starts here.';
-   const lines=[];let line='';for(const c of value){if(c==='\n'){lines.push(line);line=''}else{line+=c;if(line.length===25){lines.push(line);line=''}}}lines.push(line);
-   const caret=input.selectionStart||0;
-   const before=input.value.slice(0,caret).split('\n');let caretRow=0;before.forEach((l,i)=>{caretRow+=Math.floor(l.length/25)+(i<before.length-1?1:0)});
-   const offset=Math.max(0,caretRow-6);ctx.font='14px monospace';ctx.fillStyle=input.value?'#fff':'#c5c2ff';
-   lines.slice(offset,offset+7).forEach((l,i)=>ctx.fillText(l,6,59+i*18));
-   if(document.activeElement===input&&Math.floor(Date.now()/550)%2===0){ctx.fillStyle='white';ctx.fillRect(6+(before.at(-1).length%25)*8.43,47+(caretRow-offset)*18,7,14)}
+   ctx.font='10px monospace';ctx.fillStyle='#c5c2ff';ctx.fillText(mode==='game'?'BRICK BREAKER  /  ESC TO EXIT':mode==='page'?`${command}  /  ESC TO MENU`:'TYPE A COMMAND + ENTER',6,29);ctx.fillRect(6,37,224,1);
+   if(mode==='game'||mode==='lost'||mode==='won'){
+    ctx.font='11px monospace';ctx.fillStyle='#fff';ctx.fillText(`SCORE ${String(score).padStart(3,'0')}`,8,48);
+    bricks.forEach(b=>{if(!b.alive)return;ctx.fillStyle='#aaa9cf';ctx.fillRect(b.x,b.y,29,11);ctx.fillStyle='#dedcff';ctx.fillRect(b.x,b.y,29,3)});
+    ctx.fillStyle='#ff9d29';ctx.fillRect(ball.x-3,ball.y-3,6,6);ctx.fillRect(paddle-17,185,34,5);
+    ctx.fillStyle='#c5c2ff';ctx.font='9px monospace';ctx.fillText('MOVE: ARROWS / MOUSE',6,202);
+    if(mode!=='game'){ctx.fillStyle='#2100b8';ctx.fillRect(32,111,190,51);ctx.fillStyle='#fff';ctx.font='bold 13px monospace';ctx.fillText(mode==='won'?'YOU CLEARED IT!':'GAME OVER',63,132);ctx.font='9px monospace';ctx.fillText('ENTER RETRY / ESC MENU',56,150)}
+   }else if(mode==='page'){
+    ctx.font='12px monospace';ctx.fillStyle='#fff';pages[command].forEach((line,i)=>ctx.fillText(line,7,61+i*18));
+    if(command!=='HELP'){ctx.fillStyle='#c5c2ff';ctx.font='10px monospace';ctx.fillText('ENTER: VIEW SECTION',7,174)}
+   }else{
+    ctx.font='12px monospace';ctx.fillStyle='#fff';['> ABOUT      > TIMELINE','> FAQ        > REGISTER','> GAME       > HELP'].forEach((line,i)=>ctx.fillText(line,7,63+i*24));
+    ctx.fillStyle='#c5c2ff';ctx.font='10px monospace';ctx.fillText('BREAK BRICKS. PITCH BIG.',7,153);
+    ctx.fillText('> '+input.value.slice(-23),7,181);
+    if(document.activeElement===input&&Math.floor(Date.now()/550)%2===0){ctx.fillStyle='#fff';ctx.fillRect(19+Math.min(input.value.length,23)*6,170,6,13)}
+   }
    ctx.restore();
-   // The original halftone keyboard stays visible. Only pressed keys get
-   // a temporary stippled shadow and blue ink, never a smooth keycap.
-   ctx.save();ctx.transform(1,-63/426,142/150,171/150,298,759);
-   keys.forEach(k=>{
-    if((active.get(normalize(k.label))||0)<=performance.now())return;
-    ctx.save();ctx.beginPath();ctx.rect(k.x,k.y-3,k.w,k.h+3);ctx.clip();
-    for(let y=k.y-3;y<k.y+k.h;y+=3){
-     for(let x=k.x;x<k.x+k.w;x+=3){
-      ctx.fillStyle=y<k.y+3?'#050505':'#5134ff';
-      ctx.beginPath();ctx.arc(x,y,y<k.y+3?1.5:1.1,0,Math.PI*2);ctx.fill();
-     }
-    }
-    ctx.restore();
-   });ctx.restore();
   };
-  const pulse=key=>{active.set(normalize(key),performance.now()+170);render()};
-  const onKey=e=>{pulse(e.key)};
-  const onInput=()=>{render()};
-  const insert=text=>{input.setRangeText(text,input.selectionStart,input.selectionEnd,'end');render()};
+  const onInput=()=>{input.value=input.value.replace(/[^a-zA-Z]/g,'').slice(0,12).toUpperCase();render()};
+  const onKey=e=>{if(e.key==='Escape'){mode='menu';input.value='';render()}else if(e.key==='Enter'){e.preventDefault();if(mode==='menu')runCommand(input.value);else if(mode==='page'){if(command!=='HELP')navigate();mode='menu'}else if(mode==='lost'||mode==='won')resetGame();render()}else if(mode==='game'&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();paddle=Math.max(23,Math.min(228,paddle+(e.key==='ArrowLeft'?-18:18)))}};
   const onPointer=e=>{
-   const rect=canvas.getBoundingClientRect();const scale=Math.min(rect.width/960,rect.height/900);
-   const x=(e.clientX-rect.left-(rect.width-960*scale)/2)/scale;
-   const y=(e.clientY-rect.top-(rect.height-900*scale)/2)/scale+170;
+   const rect=canvas.getBoundingClientRect();
+   const scale=Math.min(rect.width/canvas.width,rect.height/canvas.height);
+   const x=(e.clientX-rect.left-(rect.width-canvas.width*scale)/2)/scale/1.5;
+   const y=(e.clientY-rect.top-(rect.height-canvas.height*scale)/2)/scale/1.5+170;
+   if(!s.isPointInPath(screenOutline,x,y))return;
+   // Keep the canvas's default pointer action from blurring the text field.
+   e.preventDefault();
    input.focus({preventScroll:true});
-   const dx=x-298,dy=y-759,det=171/150+(63/426)*(142/150);
-   const u=((171/150)*dx-(142/150)*dy)/det,v=((63/426)*dx+dy)/det;
-   const k=keys.find(k=>u>=k.x&&u<=k.x+k.w&&v>=k.y-4&&v<=k.y+k.h);
-   if(!k){render();return}pulse(k.label);
-   if(k.label==='Backspace'){const a=input.selectionStart,b=input.selectionEnd;input.setRangeText('',a===b?Math.max(0,a-1):a,b,'end')}
-   else if(k.label==='Enter')insert('\n');else if(k.label==='Space')insert(' ');
-   else if(k.label==='Tab')insert('  ');else if(k.label==='Caps')caps=!caps;else if(k.label==='Shift')shift=!shift;
-   else if(k.label==='Left'||k.label==='Right'){const pos=Math.max(0,Math.min(input.value.length,input.selectionStart+(k.label==='Left'?-1:1)));input.setSelectionRange(pos,pos)}
-   else if(k.label.length===1){insert(caps||shift?k.label.toUpperCase():k.label);shift=false}
+   if(mode==='menu'){
+    const sy=y-400, sx=x-330;
+    const row=Math.round((sy-63)/24);
+    if(sx>=0&&sx<245&&row>=0&&row<3&&Math.abs(sy-(63+row*24))<12){
+     const choices=[['ABOUT','TIMELINE'],['FAQ','REGISTER'],['GAME','HELP']];runCommand(choices[row][sx<120?0:1]);
+    }
+   }
    render();
   };
-  canvas.addEventListener('pointerdown',onPointer);input.addEventListener('keydown',onKey);input.addEventListener('input',onInput);
-  const timer=window.setInterval(render,80);render();
-  return ()=>{clearInterval(timer);canvas.removeEventListener('pointerdown',onPointer);input.removeEventListener('keydown',onKey);input.removeEventListener('input',onInput)};
+  const onMove=e=>{if(mode!=='game')return;const rect=canvas.getBoundingClientRect();const scale=Math.min(rect.width/canvas.width,rect.height/canvas.height);const x=(e.clientX-rect.left-(rect.width-canvas.width*scale)/2)/scale/1.5;paddle=Math.max(23,Math.min(228,x-330))};
+  const tick=()=>{if(mode==='game'&&ball.vy!==0){ball.x+=ball.vx;ball.y+=ball.vy;if(ball.x<7||ball.x>243)ball.vx*=-1;if(ball.y<46)ball.vy=Math.abs(ball.vy);if(ball.y>181&&ball.y<191&&Math.abs(ball.x-paddle)<21){ball.vy=-Math.abs(ball.vy);ball.vx+=(ball.x-paddle)*.025}if(ball.y>207){ball.vy=0;mode='lost'}for(const b of bricks){if(b.alive&&ball.x>b.x-3&&ball.x<b.x+32&&ball.y>b.y-3&&ball.y<b.y+14){b.alive=false;ball.vy*=-1;score+=10;break}}if(bricks.every(b=>!b.alive)){ball.vy=0;mode='won'}}render()};
+  canvas.addEventListener('pointerdown',onPointer);canvas.addEventListener('pointermove',onMove);input.addEventListener('input',onInput);input.addEventListener('keydown',onKey);
+  const timer=window.setInterval(tick,32);render();
+  return ()=>{clearInterval(timer);canvas.removeEventListener('pointerdown',onPointer);canvas.removeEventListener('pointermove',onMove);input.removeEventListener('input',onInput);input.removeEventListener('keydown',onKey)};
  },[])
- return <><canvas ref={ref} className="retro-computer" aria-hidden="true"/><textarea ref={inputRef} className="computer-input" aria-label="Type your idea on the VentureX computer. Click the computer screen or use this text field." spellCheck="false" maxLength={2000}/></>
+ return <><canvas ref={ref} className="retro-computer" aria-hidden="true"/><textarea ref={inputRef} className="computer-input" aria-label="VentureX computer. Type ABOUT, TIMELINE, FAQ, REGISTER, GAME, or HELP and press Enter. Use arrow keys to move in the game; Escape returns to the menu." spellCheck="false" maxLength={12}/></>
 }
 
 export default RetroComputer;
