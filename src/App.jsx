@@ -15,7 +15,7 @@ const INTRO_TEMPO = 0.5;
 const FOOTER_GLYPHS = 'ABCDEFGHJKLMNOPQRSTUVWXYZ0123456789#%&/*+<>';
 const FOOTER_OPACITIES = [1, 1, 1, 0.8, 0.35, 0.1];
 
-function useIntroScramble(heroRef) {
+function useIntroScramble(heroRef, isTeam) {
   useEffect(() => {
     const root = heroRef.current;
     if (!root) return;
@@ -76,10 +76,10 @@ function useIntroScramble(heroRef) {
       timers.forEach(clearTimeout);
       intervals.forEach(clearInterval);
     };
-  }, [heroRef]);
+  }, [heroRef, isTeam]);
 }
 
-function useHeadlineScramble(containerRef) {
+function useHeadlineScramble(containerRef, isTeam) {
   useEffect(() => {
     const root = containerRef.current;
     if (!root) return;
@@ -199,7 +199,7 @@ function useHeadlineScramble(containerRef) {
       if (timer) clearInterval(timer);
       items.forEach(revert);
     };
-  }, [containerRef]);
+  }, [containerRef, isTeam]);
 }
 
 function useFooterScramble(brandRef) {
@@ -296,7 +296,7 @@ function useFooterScramble(brandRef) {
 const faq = [
   ['Who is eligible to participate?', 'Students enrolled in accredited higher education institutions across India are eligible.'],
   ['Is there an entry fee?', 'Round 1 (online video submission) is free. Teams shortlisted for the Round 2 offline finale pay a confirmation fee of Rs. 800 per team, which covers venue access, food, connectivity, and kits.'],
-  ['What are the team size parameters?', 'Teams must comprise 3 to 4 members. Cross-college and inter-departmental team compositions are permitted.'],
+  ['What are the team size parameters?', 'Teams must comprise 1 to 4 members. Cross-college and inter-departmental team compositions are permitted.'],
   ['Is there a specific domain or track for startups?', 'No. VentureX follows an Open Innovation approach, so startups from any domain or industry are welcome to participate.'],
 ];
 
@@ -310,9 +310,26 @@ export default function App() {
   const titleRef = useRef(null);
   const footerBrandRef = useRef(null);
 
-  useIntroScramble(heroRef);
-  useHeadlineScramble(titleRef);
+  useIntroScramble(heroRef, isTeam);
+  useHeadlineScramble(titleRef, isTeam);
   useFooterScramble(footerBrandRef);
+
+  useEffect(() => {
+    if (!('IntersectionObserver' in window)) return;
+    const targets = document.querySelectorAll(
+      '.about-content, .about-detail, .why-heading, .why-benefits article, ' +
+      '.timeline-section .section-head, .timeline-list article, .faq h2, .faq-row, .site-footer .footer-column'
+    );
+    const observer = new IntersectionObserver((entries) => {
+      for (const {target, isIntersecting} of entries) {
+        if (!isIntersecting) continue;
+        target.classList.add('motion-arrived');
+        observer.unobserve(target);
+      }
+    }, {threshold: .12});
+    targets.forEach((target) => observer.observe(target));
+    return () => observer.disconnect();
+  }, [isTeam]);
 
   useEffect(() => {
     if (window.location.hash === '#/team') window.history.replaceState(null, '', '/team');
@@ -342,7 +359,7 @@ export default function App() {
       requestAnimationFrame(() => window.scrollTo({top: 0, behavior: 'auto'}));
     } else {
       window.history.replaceState(null, '', '/');
-      window.scrollTo({top: 0, behavior: 'smooth'});
+      window.scrollTo({top: 0, behavior: 'auto'});
     }
   };
 
@@ -354,11 +371,11 @@ export default function App() {
       setIsTeam(false);
       requestAnimationFrame(() => {
         requestAnimationFrame(() => {
-          document.querySelector(id)?.scrollIntoView({behavior: 'smooth'});
+          document.querySelector(id)?.scrollIntoView();
         });
       });
     } else {
-      document.querySelector(id)?.scrollIntoView({behavior: 'smooth'});
+      document.querySelector(id)?.scrollIntoView();
     }
   };
 
@@ -388,8 +405,27 @@ export default function App() {
       <section className="about-section" id="about" aria-labelledby="about-title"><div className="about-panel"><div className="about-content"><h2 id="about-title">ABOUT<br/>VENTUREX</h2><p>VentureX brings promising startups and investors together. Submit your pitch online, then take your venture to the stage for a live investor presentation.</p></div><div className="about-art"><AsciiTentacles/></div></div><EventDetails/></section>
       <section className="why-section" id="why" aria-labelledby="why-title"><div className="why-heading"><h2 id="why-title">WHY<br/>PARTICIPATE?</h2><p>Show the people who can help move your venture forward what you are building and why it matters.</p></div><div className="why-composition"><div className="why-ribbons"><PixelRibbons/></div><div className="why-benefits"><article><div className="why-card-copy"><span>01 / PITCH</span><h3>Pitch to investors</h3><p>Present your venture to investors, show what makes it valuable, and make your vision stand out.</p></div><WhyCardArt variant="fan"/></article><article><div className="why-card-copy"><span>02 / LEARN</span><h3>Learn from experts</h3><p>Get feedback from experienced founders and investors, sharpen your strategy, and build valuable connections.</p></div><WhyCardArt variant="wave"/></article><article><div className="why-card-copy"><span>03 / GROW</span><h3>Find growth opportunities</h3><p>Show your business potential to investors, find the support you need, and take your venture further.</p></div><WhyCardArt variant="loop"/></article></div></div></section>
       <section className="timeline-section" id="timeline" aria-labelledby="timeline-title"><div className="section-head"><h2 id="timeline-title">EVENT<br/>TIMELINE</h2><p>30 DECEMBER 2026<br/>9:00 AM — 4:00 PM IST<br/>BMSIT&amp;M, YELAHANKA, BENGALURU</p></div><div className="timeline-list"><article><span>01</span><div><h3>Submit online</h3><p>Share your startup pitch and video demonstration for evaluation.</p></div><small>ROUND 1</small></article><article><span>02</span><div><h3>Get shortlisted</h3><p>Selected teams are invited to present in person.</p></div><small>SELECTION</small></article><article><span>03</span><div><h3>Pitch to investors</h3><p>Present your product, business model, and vision live at BMSIT&amp;M.</p></div><small>ROUND 2</small></article></div></section>
-      <section className="faq" id="faqs"><h2>FREQUENTLY<br/>ASKED<br/>QUESTIONS</h2><div className="faq-list">{faq.map(([q,a],i)=><div className="faq-row" key={q}><button onClick={()=>setOpen(open===i?-1:i)} aria-expanded={open===i} aria-controls={`faq-answer-${i}`}><span>{q}</span><span className="faq-chevron" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></button>{open===i&&<p id={`faq-answer-${i}`}><b>A.</b> {a}</p>}</div>)}</div></section>
+      <section className="faq" id="faqs"><h2>FREQUENTLY<br/>ASKED<br/>QUESTIONS</h2><div className="faq-list">{faq.map(([q,a],i)=><div className="faq-row" key={q}><button onClick={()=>setOpen(open===i?-1:i)} aria-expanded={open===i} aria-controls={`faq-answer-${i}`}><span>{q}</span><span className="faq-chevron" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></button><p id={`faq-answer-${i}`} hidden={open!==i}><b>A.</b> {a}</p></div>)}</div></section>
     </main>}
-    <footer className="site-footer"><div className="footer-computer" aria-hidden="true"><RetroComputer/></div><div className="footer-column footer-brand"><h2 ref={footerBrandRef}>{'VENTUREX'.split('').map((c,i)=><span className="bd-ch" data-c={c} key={i}>{c}</span>)}</h2><p>A national stage for student founders to pitch their ventures to investors.</p><small>BY E-CELL BMSIT&amp;M</small></div><nav className="footer-column footer-links" aria-label="Footer"><h3>EXPLORE</h3><a href="#about" onClick={openSection('#about')}>About VentureX</a><a href="#why" onClick={openSection('#why')}>Why participate</a><a href="#timeline" onClick={openSection('#timeline')}>Event timeline</a><a href="#faqs" onClick={openSection('#faqs')}>FAQs</a><a href="/team" onClick={openTeam}>Team</a><a href={registrationUrl} target="_blank" rel="noopener noreferrer">Register now ↗</a></nav><div className="footer-column footer-event"><h3>LOCATION</h3><p>BMS Institute of Technology &amp; Management<br/>Yelahanka, Bengaluru</p><a href="https://maps.google.com/?q=BMS+Institute+of+Technology+and+Management+Yelahanka+Bengaluru" target="_blank" rel="noreferrer">View campus ↗</a></div></footer>
+    <footer className="site-footer"><div className="footer-computer" aria-hidden="true"><RetroComputer/></div><div className="footer-column footer-brand"><h2 ref={footerBrandRef}>{'VENTUREX'.split('').map((c,i)=><span className="bd-ch" data-c={c} key={i}>{c}</span>)}</h2><p>A national stage for student founders to pitch their ventures to investors.</p><small>BY E-CELL BMSIT&amp;M</small>
+
+    </div><nav className="footer-column footer-links" aria-label="Footer"><h3>EXPLORE</h3><a href="#about" onClick={openSection('#about')}>About VentureX</a><a href="#why" onClick={openSection('#why')}>Why participate</a><a href="#timeline" onClick={openSection('#timeline')}>Event timeline</a><a href="#faqs" onClick={openSection('#faqs')}>FAQs</a><a href="/team" onClick={openTeam}>Team</a><a href={registrationUrl} target="_blank" rel="noopener noreferrer">Register now ↗</a></nav><div className="footer-column footer-event"><h3>LOCATION</h3><p>BMS Institute of Technology &amp; Management<br/>Yelahanka, Bengaluru</p><a href="https://maps.google.com/?q=BMS+Institute+of+Technology+and+Management+Yelahanka+Bengaluru" target="_blank" rel="noreferrer">View campus ↗</a>
+          <div className="footer-social-links" role="group" aria-label="E-Cell social links">
+            <a href="https://www.instagram.com/ecell.bmsit?igsh=dW56aGtuY3pnNTBl" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+            </a>
+            <a href="https://discord.gg/QmXspBzYsc" target="_blank" rel="noopener noreferrer" aria-label="Discord">
+              <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/>
+              </svg>
+            </a>
+            <a href="https://www.linkedin.com/company/ecellbmsit/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+              <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+            </a>
+            <a href="mailto:ecell@bmsit.in" aria-label="Email">
+              <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+            </a>
+          </div>
+    </div></footer>
   </div>;
 }
