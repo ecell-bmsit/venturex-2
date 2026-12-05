@@ -295,7 +295,7 @@ function useFooterScramble(brandRef) {
 
 const faq = [
   ['Who is eligible to participate?', 'Students enrolled in accredited higher education institutions across India are eligible.'],
-  ['Is there an entry fee?', 'Round 1 (online video submission) is free. Teams shortlisted for the Round 2 offline finale pay an administrative confirmation fee that covers venue access, food, connectivity, and kits. The amount has not yet been confirmed.'],
+  ['Is there an entry fee?', 'Round 1 (online video submission) is free. Teams shortlisted for the Round 2 offline finale pay a confirmation fee of Rs. 800 per team, which covers venue access, food, connectivity, and kits.'],
   ['What are the team size parameters?', 'Teams must comprise 3 to 4 members. Cross-college and inter-departmental team compositions are permitted.'],
   ['Is there a specific domain or track for startups?', 'No. VentureX follows an Open Innovation approach, so startups from any domain or industry are welcome to participate.'],
 ];

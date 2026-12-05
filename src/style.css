@@ -594,3 +594,6 @@ header nav a.nav-cta:hover::before,header nav a.nav-cta:focus-visible::before{tr
 @media(max-width:900px){.timeline-list article:last-child{border-bottom:0}}
 
 .why-flow-pulse{opacity:.92;animation-play-state:running}
+
+@media(min-width:901px){.why-ribbons{top:calc(-1 * clamp(56px,6.8vw,96px))}}
+@media(max-width:900px){.why-ribbons{top:12px;right:14px}}
