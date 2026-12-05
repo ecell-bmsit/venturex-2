@@ -360,3 +360,13 @@ nav a:hover,nav a:focus-visible{color:#3154ff}
 
 /* Keep the section divider visible above the overlapping spiral canvas. */
 .why-section::before{content:"";position:absolute;z-index:3;top:-1px;left:0;right:0;border-top:1px dashed #555;pointer-events:none}
+
+.why-flow-pulse{stroke-dasharray:46 110;stroke-dashoffset:0;opacity:0;transition:opacity 240ms ease;animation:whyFlow 1.6s linear infinite;animation-play-state:paused}
+.why-card-design--wave .why-flow-pulse{animation-delay:-.53s}
+.why-card-design--loop .why-flow-pulse{animation-delay:-1.06s}
+.why-benefits:hover .why-flow-pulse{opacity:.92;animation-play-state:running}
+@keyframes whyFlow{from{stroke-dashoffset:0}to{stroke-dashoffset:-156}}
+@media(prefers-reduced-motion:reduce){.why-flow-pulse{animation:none!important;display:none}}
+
+.faq-chevron{display:inline-flex;align-items:center;justify-content:center;transition:transform 220ms ease}
+.faq-row button[aria-expanded='true'] .faq-chevron{transform:rotate(180deg)}

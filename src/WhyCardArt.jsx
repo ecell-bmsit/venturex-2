@@ -4,12 +4,12 @@ import React, {useId} from 'react';
 const fan = [-90, -45, 0, 45, 90].map(a =>
   `M 0 130 H 120 C 200 130 240 ${130+a} 335 ${130+a} S 455 ${130+a/2} 540 ${130+a/2} H 625`
 );
-const wave = [-45, -23, 0, 23, 45].map(a =>
+const wave = [-45, -22.5, 0, 22.5, 45].map(a =>
   `M 0 ${130+a} C 90 ${130+a} 130 85 205 85 C 285 85 340 ${130+a} 415 ${130+a} C 500 ${130+a} 550 85 625 85`
 );
 const loop = [-105, -72, 72, 105].map(a => {
   const edge = a < 0 ? 33 : -33;
-  return `M 0 ${130+edge} C 100 ${130+edge} 180 ${130+a} 315 ${130+a} C 445 ${130+a} 510 ${130+edge} 625 ${130+edge}`;
+  return `M 0 85 C 95 85 170 ${130+a} 315 ${130+a} C 445 ${130+a} 510 ${130+edge} 625 ${130+edge}`;
 });
 
 export default function WhyCardArt({variant}) {
@@ -24,13 +24,14 @@ export default function WhyCardArt({variant}) {
     [.65, '#86c8ba'], [.66, '#eee6a0'], [.69, '#2632ce'],
     [.85, '#2632ce'], [.86, '#c9df80'], [.92, '#86c8ba'], [1, '#86c8ba'],
   ];
-  return <svg className="why-card-design" viewBox="0 0 625 260" preserveAspectRatio="none" aria-hidden="true">
+  return <svg className={`why-card-design why-card-design--${variant}`} viewBox="0 0 625 260" preserveAspectRatio="none" aria-hidden="true">
     <defs><linearGradient id={id} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="625" y2="0">
       {bands.flatMap(([position,color], i) => [
         i > 0 && <stop key={`${i}-before`} offset={position} stopColor={bands[i-1][1]} />,
         <stop key={i} offset={position} stopColor={color} />,
       ])}
     </linearGradient></defs>
-    {paths.map((d,i) => <path key={i} d={d} fill="none" stroke={`url(#${id})`} strokeWidth="1.35" vectorEffect="non-scaling-stroke" />)}
+    {paths.map((d,i) => <path key={i} className="why-flow-base" d={d} fill="none" stroke={`url(#${id})`} strokeWidth="1.35" vectorEffect="non-scaling-stroke" />)}
+    {paths.map((d,i) => <path key={`p-${i}`} className="why-flow-pulse" d={d} fill="none" stroke="#2833ce" strokeWidth="2.1" strokeLinecap="round" vectorEffect="non-scaling-stroke" />)}
   </svg>;
 }
