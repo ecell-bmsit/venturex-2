@@ -416,6 +416,7 @@ nav a:hover,nav a:focus-visible{color:#3154ff}
   header nav{display:none;width:100%;margin-top:10px;padding:0 0 12px;border-top:0;grid-template-columns:none}
   header nav.is-open{display:flex;flex-direction:column}
   header nav a,header nav a:not(.black),header nav a:last-child{display:flex;align-items:center;justify-content:flex-start;width:100%;height:60px;min-height:60px;padding:0 0 0 12px;border-left:0;border-top:1px dashed #353535;font:500 15px/1 LilGrotesk,sans-serif;letter-spacing:.02em;text-align:left}
+  header nav a:first-child{border-top:0}
   header nav a:last-child{border-bottom:1px dashed #353535}
 }
 
@@ -517,7 +518,7 @@ header nav a.is-active{color:#3154ff}
   .vx-team-card,.vx-team-photo img{transition:none!important}
 }
 
-@media(min-width:901px){header{padding:0 4%}header .logo{padding:0;border-left:1px dashed #565656;padding-left:24px}header nav{border-right:1px dashed #565656}}
+@media(min-width:901px){html{scroll-padding-top:64px}header{position:sticky;top:0;z-index:100;background:#f8f8f5;padding:0 4%}header .logo{padding:0;border-left:1px dashed #565656;padding-left:24px}header nav{border-right:1px dashed #565656}}
 
 .vx-team-hero{grid-template-columns:1fr}
 
