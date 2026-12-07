@@ -840,3 +840,139 @@ header nav a.nav-cta:hover::before,header nav a.nav-cta:focus-visible::before{tr
 .timeline-list article:hover>small{box-shadow:none!important}
 
 .about-details .about-detail,.about-details .about-detail:hover{background:transparent!important;box-shadow:none!important;transition:none!important}
+
+/* Focus Domains — Brutalist Bento Grid (copied from codered26 sponsors design) */
+.domains-section{position:relative;background:#f8f8f5;color:#1e1b18;padding:clamp(56px,7vw,112px) 4%;border-bottom:1px dashed #555;box-sizing:border-box}
+.domains-container{max-width:1350px;margin:0 auto}
+.domains-header{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:clamp(28px,4vw,48px)}
+.domains-title{font:400 clamp(54px,6.5vw,96px)/.94 EleganceValentine,serif;letter-spacing:0;color:#1e1b18;margin:0}
+.domains-note{font:clamp(15px,1.25vw,18px)/1.5 Everett,sans-serif;color:#333;max-width:46ch;margin:0}
+.domains-bento{display:flex;flex-direction:column;width:100%}
+.domains-grid-top{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:#1e1b18;border:2px solid #1e1b18;border-bottom:0;width:100%}
+.domains-grid-bottom{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:#1e1b18;border:2px solid #1e1b18;width:100%}
+.domains-grid__item{position:relative;min-width:0;min-height:0;background:#fff;display:flex;align-items:center;justify-content:center;padding:3.25rem 1.35rem 1.75rem;overflow:hidden;box-sizing:border-box;aspect-ratio:3/2;transition:background-color .25s ease}
+.domains-top{position:absolute;top:1rem;left:1rem;right:1rem;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:.65rem;color:#6b6762;font:500 .8rem/1 EverettMono,monospace;pointer-events:none;transition:color .2s ease}
+.domains-eyebrow{min-width:0;line-height:1.3;margin:0}
+.domains-brackets{display:flex;flex-shrink:0;align-items:center}
+[data-domain-el]{display:inline-block;margin:0;transition:transform .45s cubic-bezier(.15,.5,.05,1)}
+.domains-card-body{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;text-align:center;width:100%}
+.domains-card-body h3{font:600 clamp(1.15rem,1.65vw,1.65rem)/1.2 LilGrotesk,sans-serif;letter-spacing:-.015em;color:#1e1b18;margin:0;text-wrap:balance;transition:color .3s ease}
+@media(min-width:769px){
+  .domains-grid__item:hover{background:#3154ff}
+  .domains-grid__item:hover .domains-top,.domains-grid__item:hover .domains-card-body h3{color:#fff}
+  .domains-grid__item:hover [data-domain-el="left"]{transform:translate(-40%,0)}
+  .domains-grid__item:hover [data-domain-el="right"]{transform:translate(75%,0)}
+  .domains-grid__item:hover [data-domain-el="arrow"]{transform:translate(35%,-25%)}
+}
+@media(max-width:1050px){
+  .domains-grid-top{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .domains-grid-bottom{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:900px){
+  .domains-section{padding:65px 20px}
+  .domains-header{flex-direction:column;align-items:flex-start;gap:16px}
+}
+@media(max-width:650px){
+  .domains-grid-top,.domains-grid-bottom{grid-template-columns:1fr}
+  .domains-grid__item{aspect-ratio:auto;min-height:132px;padding:3rem 1.25rem 1.5rem;justify-content:flex-start}
+  .domains-card-body{justify-content:flex-start;text-align:left}
+  .domains-card-body h3{font-size:1.35rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .domains-grid__item,[data-domain-el],.domains-top,.domains-card-body h3{transition:none!important}
+}
+
+/* Focus Domains: remove hover effects & add continuous animated card designs */
+.domains-grid__item,.domains-grid__item:hover{background:#fff!important;cursor:default;flex-direction:column;justify-content:space-between;align-items:stretch;padding:3rem 1.25rem 0}
+.domains-grid__item:hover .domains-top{color:#6b6762!important}
+.domains-grid__item:hover .domains-card-body h3{color:#1e1b18!important}
+.domains-grid__item:hover [data-domain-el]{transform:none!important}
+.domains-card-body{flex:1;padding-bottom:.75rem}
+.domains-art{display:block;width:calc(100% + 2.5rem);margin-left:-1.25rem;height:84px;flex:none;pointer-events:none}
+.domains-pulse{stroke-dasharray:44 106;stroke-dashoffset:0;animation:domainFlow 1.9s linear infinite;animation-delay:var(--delay,0s)}
+.domains-node{animation:domainNodePulse 2.2s ease-in-out infinite;animation-delay:var(--delay,0s)}
+.domains-orbit{animation:domainOrbit 8s linear infinite}
+@keyframes domainFlow{from{stroke-dashoffset:0}to{stroke-dashoffset:-150}}
+@keyframes domainNodePulse{0%,100%{opacity:1}50%{opacity:.45}}
+@keyframes domainOrbit{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@media(max-width:650px){
+  .domains-grid__item{padding:2.75rem 1.15rem 0;min-height:178px}
+  .domains-art{width:calc(100% + 2.3rem);margin-left:-1.15rem;height:74px}
+}
+@media(prefers-reduced-motion:reduce){
+  .domains-pulse,.domains-node,.domains-orbit{animation:none!important}
+}
+
+/* Focus Domains: stepped blue halftone pillar on the left of each card */
+.domains-grid__item,.domains-grid__item:hover{display:grid;grid-template-columns:clamp(54px,22%,88px) minmax(0,1fr);align-items:stretch;padding:0!important;background:#fff!important;cursor:default}
+.domains-pillar{position:relative;width:100%;height:100%;min-height:0;overflow:hidden}
+.domains-pillar-canvas{display:block;width:100%;height:100%}
+.domains-content{display:flex;flex-direction:column;justify-content:space-between;min-width:0;padding:1rem 1.15rem 1.35rem}
+.domains-content .domains-top{position:static;display:flex;align-items:center;justify-content:space-between;gap:.5rem;color:#6b6762}
+.domains-content .domains-card-body{flex:1;display:flex;align-items:center;justify-content:flex-start;text-align:left;padding:1rem 0 0}
+.domains-content .domains-card-body h3{font-size:clamp(1.05rem,1.45vw,1.5rem);line-height:1.22}
+@media(max-width:650px){
+  .domains-grid__item,.domains-grid__item:hover{grid-template-columns:62px minmax(0,1fr);min-height:148px}
+  .domains-content{padding:.9rem 1rem 1.1rem}
+  .domains-content .domains-card-body h3{font-size:1.2rem}
+}
+
+.domains-grid-top{gap:1px;border:1px solid #1e1b18;border-bottom:0}
+.domains-grid-bottom{gap:1px;border:1px solid #1e1b18}
+
+/* Focus Domains: clean Swiss-brutalist bento cards with subtle animated bottom rail */
+.domains-grid__item,.domains-grid__item:hover{display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;padding:1.35rem 1.4rem 1.2rem!important;background:#fff!important;cursor:default;aspect-ratio:3/2}
+.domains-content{display:contents}
+.domains-top{position:static;display:flex;align-items:center;justify-content:space-between;gap:.5rem;color:#6b6762;font:500 .75rem/1 EverettMono,monospace}
+.domains-eyebrow{display:inline-flex;align-items:center;gap:.5rem;color:#1e1b18}
+.domains-dot{display:inline-block;width:6px;height:6px;background:#3154ff;animation:domainDot 2.6s ease-in-out infinite;animation-delay:var(--d-delay,0s)}
+.domains-brackets{color:#6b6762;font-size:.7rem;letter-spacing:.03em}
+.domains-card-body{flex:1;display:flex;align-items:flex-end;justify-content:flex-start;text-align:left;padding:1.25rem 0 1rem}
+.domains-card-body h3{font:600 clamp(1.18rem,1.6vw,1.6rem)/1.18 LilGrotesk,sans-serif;letter-spacing:-.015em;color:#1e1b18;margin:0;text-wrap:balance}
+.domains-rail{position:relative;width:100%;height:2px;background:#e7e9f0;overflow:hidden;flex:none}
+.domains-rail-beam{position:absolute;top:0;left:-35%;width:35%;height:100%;background:linear-gradient(90deg,transparent,#3154ff,transparent);animation:domainRail 3.2s cubic-bezier(.4,0,.2,1) infinite;animation-delay:var(--d-delay,0s)}
+@keyframes domainDot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.75)}}
+@keyframes domainRail{0%{left:-35%}100%{left:105%}}
+@media(max-width:650px){
+  .domains-grid__item,.domains-grid__item:hover{aspect-ratio:auto;min-height:132px;padding:1.15rem 1.15rem 1rem!important}
+  .domains-card-body{padding:1rem 0 .85rem}
+  .domains-card-body h3{font-size:1.28rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .domains-dot,.domains-rail-beam{animation:none!important}
+}
+
+/* Focus Domains: bottom-right animated geometric glyphs */
+.domains-grid__item,.domains-grid__item:hover{display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;padding:1.25rem 1.35rem!important;background:#fff!important;cursor:default;aspect-ratio:3/2}
+.domains-card-footer{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-top:auto;padding-top:1rem}
+.domains-card-footer h3{font:600 clamp(1.12rem,1.5vw,1.5rem)/1.2 LilGrotesk,sans-serif;letter-spacing:-.015em;color:#1e1b18;margin:0;text-wrap:balance;max-width:18ch}
+.domains-glyph{width:clamp(54px,5.2vw,74px);height:clamp(54px,5.2vw,74px);flex:none;display:block;pointer-events:none}
+.dg-spin{animation:dgSpin 12s linear infinite}
+.dg-spin-rev{animation:dgSpin 9s linear infinite reverse}
+.dg-breathe{animation:dgBreathe 3.2s ease-in-out infinite}
+.dg-pulse{animation:dgPulse 2.4s ease-in-out infinite}
+.dg-float{animation:dgFloat 2.6s ease-in-out infinite}
+.dg-echo{animation:dgEcho 2.8s cubic-bezier(.16,1,.3,1) infinite}
+.dg-bar{animation:dgBar 2.2s ease-in-out infinite}
+@keyframes dgSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes dgBreathe{0%,100%{transform:scale(1)}50%{transform:scale(.86)}}
+@keyframes dgPulse{0%,100%{opacity:1}50%{opacity:.28}}
+@keyframes dgFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes dgEcho{0%{transform:scale(.78);opacity:.9}100%{transform:scale(1.22);opacity:0}}
+@keyframes dgBar{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.55)}}
+@media(max-width:650px){
+  .domains-grid__item,.domains-grid__item:hover{aspect-ratio:auto;min-height:132px;padding:1.1rem 1.15rem!important}
+  .domains-glyph{width:54px;height:54px}
+}
+@media(prefers-reduced-motion:reduce){
+  .dg-spin,.dg-spin-rev,.dg-breathe,.dg-pulse,.dg-float,.dg-echo,.dg-bar{animation:none!important}
+}
+
+.domains-grid__item,.domains-grid__item:hover{position:relative}
+.domains-card-center{flex:1;display:grid;place-items:center;text-align:center;position:relative;z-index:2;padding:.5rem 0 1.25rem}
+.domains-card-center h3{font:600 clamp(1.12rem,1.5vw,1.5rem)/1.2 LilGrotesk,sans-serif;letter-spacing:-.015em;color:#1e1b18;margin:0;text-wrap:balance;max-width:20ch}
+.domains-grid__item .domains-glyph{position:absolute;right:1rem;bottom:1rem;z-index:1;opacity:.85}
+@media(max-width:650px){
+  .domains-card-center{padding:.5rem 0 1rem}
+  .domains-grid__item .domains-glyph{width:46px;height:46px;right:.85rem;bottom:.85rem}
+}
