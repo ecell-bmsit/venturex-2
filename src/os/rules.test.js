@@ -1,0 +1,9 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {adjacent,createMines,revealMines,placeFood,stepSnake,calculate} from './rules.js'
+test('all first moves and their neighbors are safe, with exactly ten mines',()=>{for(let first=0;first<64;first++){const b=createMines(8,10,first,()=>.37);assert.equal(b.filter(c=>c.mine).length,10);for(const i of [first,...adjacent(first,8)])assert.equal(b[i].mine,false)}})
+test('flood reveal includes connected cells, respects flags, and never opens mines',()=>{let b=createMines(8,10,0,()=>.7);b[1].flag=true;const result=revealMines(b,0,8);assert.equal(result[0].open,true);assert.equal(result[1].open,false);assert.ok(result.filter(c=>c.open).length>1);assert.ok(result.every(c=>!c.mine||!c.open));assert.equal(b[0].open,false)})
+test('all safe cells can be revealed for a win',()=>{let b=createMines(8,10,25,()=>.4);for(let i=0;i<64;i++)if(!b[i].mine)b=revealMines(b,i,8);assert.equal(b.filter(c=>c.open).length,54)})
+test('snake can move into departing tail but not occupied body',()=>{const body=[{x:1,y:1},{x:1,y:2},{x:0,y:2},{x:0,y:1}];assert.equal(stepSnake(body,{x:-1,y:0},{x:3,y:3},4).dead,false);assert.equal(stepSnake(body,{x:0,y:1},{x:3,y:3},4).dead,true)})
+test('snake growth, walls, and food placement',()=>{const body=[{x:1,y:0},{x:0,y:0}];const result=stepSnake(body,{x:1,y:0},{x:2,y:0},3);assert.equal(result.body.length,3);assert.equal(result.eating,true);assert.equal(stepSnake(result.body,{x:1,y:0},{x:2,y:2},3).dead,true);assert.deepEqual(placeFood([{x:0,y:0},{x:1,y:0},{x:0,y:1}],2,()=>0),{x:1,y:1});assert.equal(placeFood([{x:0,y:0}],1),null)})
+test('calculator rounds floating point and handles arithmetic errors',()=>{assert.equal(calculate(.1,.2,'+'),'0.3');assert.equal(calculate(7,2,'−'),'5');assert.equal(calculate(-3,4,'×'),'-12');assert.equal(calculate(9,3,'÷'),'3');assert.throws(()=>calculate(4,0,'÷'),/zero/);assert.throws(()=>calculate(1e308,1e308,'×'),/large/)})

@@ -1,0 +1,11 @@
+.presentation-scene{position:relative;width:100%;height:100%;min-height:340px;isolation:isolate;background:#08090d;overflow:hidden;color:#fff;container-type:inline-size}
+.presentation-board{position:absolute;z-index:5;left:9%;top:5%;width:82%;height:62%;display:flex;flex-direction:column;padding:9px;background:#08090d;border:1px dashed #555}
+.pitch-presenter{position:absolute;right:1%;bottom:1%;width:23%;height:46%;object-fit:contain;object-position:bottom;z-index:6;pointer-events:none}
+.pitch-listeners{position:absolute;left:2%;bottom:1%;width:40%;height:40%;object-fit:contain;object-position:left bottom;z-index:6;pointer-events:none}
+.presentation-scene button:focus-visible,.pitch-game canvas:focus-visible{outline:2px solid #caff67;outline-offset:2px}
+.pitch-game{height:100%;display:flex;flex-direction:column;align-items:center;gap:5px}
+.pitch-game canvas{display:block;width:100%;min-height:0;flex:1;object-fit:contain;touch-action:none;cursor:crosshair}
+.pitch-game>div{display:flex;gap:8px;width:100%;justify-content:space-between;align-items:center;font:9px EverettMono,monospace}
+.pitch-game button{font:inherit;cursor:pointer;background:#1535b2;color:white;border:0;padding:6px}
+.pitch-game .pitch-game-controls{gap:4px;min-width:0}.pitch-game-controls span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pitch-game-controls button{flex:none;min-width:30px;touch-action:manipulation}
+@media(max-width:900px){.hero-bottom .visual:has(.presentation-scene){height:400px}.presentation-scene{min-height:400px}.presentation-board{left:7%;top:4%;width:86%;height:60%;padding:5px}.pitch-presenter{right:0;bottom:1%;width:24%;height:44%}.pitch-listeners{left:1%;bottom:1%;width:42%;height:40%}}
