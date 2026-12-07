@@ -981,3 +981,17 @@ header nav a.nav-cta:hover::before,header nav a.nav-cta:focus-visible::before{tr
   .domains-card-center{padding:.5rem 0 1rem}
   .domains-grid__item .domains-glyph{width:46px;height:46px;right:.85rem;bottom:.85rem}
 }
+
+/* Focus Domains: full-width animated bottom art inside each card */
+.domains-grid__item,.domains-grid__item:hover{padding:1.2rem 1.35rem 0!important;justify-content:space-between}
+.domains-card-center{padding:.75rem 0 .6rem}
+.domains-bottom-art{display:block;width:calc(100% + 2.7rem);margin-left:-1.35rem;height:66px;flex:none;pointer-events:none}
+.dg-flow{stroke-dasharray:46 114;stroke-dashoffset:0;animation:dgFlow 2.1s linear infinite}
+@keyframes dgFlow{from{stroke-dashoffset:0}to{stroke-dashoffset:-160}}
+@media(max-width:650px){
+  .domains-grid__item,.domains-grid__item:hover{min-height:165px;padding:1.05rem 1.15rem 0!important}
+  .domains-bottom-art{width:calc(100% + 2.3rem);margin-left:-1.15rem;height:58px}
+}
+@media(prefers-reduced-motion:reduce){.dg-flow{animation:none!important}}
+
+.domains-bottom-art{height:76px}@media(max-width:650px){.domains-bottom-art{height:64px}}
