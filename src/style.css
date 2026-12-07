@@ -201,7 +201,7 @@
 @media(max-width:1000px){.site-footer{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px}.site-footer .footer-links{width:auto}}
 @media(max-width:600px){.site-footer{grid-template-columns:1fr;row-gap:36px;padding-top:48px}.site-footer .footer-brand h2{font-size:54px}.site-footer .footer-column h3{margin-bottom:18px}.site-footer .footer-bottom{grid-column:1}}
 
-.site-footer{grid-template-columns:minmax(240px,1.05fr) minmax(260px,1.1fr) minmax(190px,.85fr) minmax(270px,1fr);column-gap:clamp(36px,4.5vw,80px)}
+.site-footer{grid-template-columns:minmax(0,1.05fr) minmax(0,1.15fr) minmax(0,.8fr) minmax(0,1fr);column-gap:clamp(32px,4vw,72px);padding-block:clamp(48px,7vw,88px) clamp(36px,5vw,64px)}
 .site-footer .footer-brand{padding-right:clamp(0px,1vw,18px)}
 .site-footer .footer-event p{max-width:28ch}
 @media(max-width:1100px){.site-footer{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(32px,6vw,64px)}}
@@ -260,10 +260,15 @@ nav a:hover,nav a:focus-visible{color:#3154ff}
   .hero-bottom .facts .fact-date .fact-line:last-child,.hero-bottom .facts .fact-location .fact-line:last-child,.hero-bottom .facts .fact-format .fact-value{top:50%}
 }
 @media(prefers-reduced-motion:reduce){.action::before,.hero-bottom .facts .fact-line,.hero-bottom .facts .fact-value,.timeline-list article{transition:none!important}}
-.site-footer .footer-contact{margin-top:40px;padding-top:24px;border-top:1px solid #454545;width:100%}
-.site-footer .footer-contact h3{margin:0 0 14px}
-.site-footer .footer-contact p{font:15px/1.55 Everett,sans-serif;color:#d5d5d5;max-width:29ch}
-.site-footer .footer-contact a{display:block;width:max-content;max-width:100%;font:15px/1.55 Everett,sans-serif;color:#d5d5d5;margin:0 0 7px}
+.site-footer .footer-info{display:grid;grid-column:3/-1;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:22px clamp(32px,4vw,72px);align-items:start;min-width:0}
+.site-footer .footer-contact{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 16px;padding-top:18px;border-top:1px dashed #454545}
+.site-footer .footer-contact h3{grid-column:1/-1}
+.site-footer .footer-contact h3{margin:0 0 10px}
+.site-footer .footer-contact a{display:flex;flex-direction:column;gap:4px;min-height:44px;padding:6px 0;font:15px/1.4 Everett,sans-serif;color:#d5d5d5}
+.site-footer .footer-contact a span:last-child{font:13px/1.4 EverettMono,monospace;color:#aaa;font-variant-numeric:tabular-nums}
+.site-footer .footer-contact a:is(:hover,:focus-visible) span:last-child{color:#9aabff}
+@media(max-width:1100px){.site-footer .footer-info{grid-column:1/-1}}
+@media(max-width:600px){.site-footer .footer-info{grid-template-columns:1fr;gap:26px}.site-footer .footer-contact{grid-template-columns:1fr}.site-footer .footer-contact a{flex-direction:row;align-items:center;justify-content:space-between;border-bottom:1px dashed #454545}}
 
 /* The reference's pixel ribbon is the visual anchor for Why Participate. */
 .why-section{background:#ffffff;padding-bottom:clamp(56px,7vw,112px)}

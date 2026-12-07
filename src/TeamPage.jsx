@@ -13,6 +13,7 @@ const GROUPS = [
 
 function Portrait({person, eager}) {
   const filename = person.image.split('/').pop();
+  const directImage = filename === 'gagan.jpeg';
   const hasStyle = person.imagePosition || person.imageFit || person.imageScale || person.imageFilter;
   const style = hasStyle
     ? {
@@ -27,8 +28,8 @@ function Portrait({person, eager}) {
   return (
     <div className="vx-team-photo">
       <img
-        src={`/team/responsive/${filename}-400.webp`}
-        srcSet={`/team/responsive/${filename}-400.webp 400w, /team/responsive/${filename}-800.webp 800w`}
+        src={directImage ? '/team/gagan.jpeg' : `/team/responsive/${filename}-400.webp`}
+        srcSet={directImage ? undefined : `/team/responsive/${filename}-400.webp 400w, /team/responsive/${filename}-800.webp 800w`}
         sizes="(max-width: 600px) 46vw, (max-width: 1000px) 30vw, 22vw"
         alt={person.name}
         loading={eager ? 'eager' : 'lazy'}
