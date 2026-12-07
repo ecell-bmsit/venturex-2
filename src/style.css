@@ -989,7 +989,7 @@ header nav a.nav-cta:hover::before,header nav a.nav-cta:focus-visible::before{tr
 .dg-flow{stroke-dasharray:46 114;stroke-dashoffset:0;animation:dgFlow 2.1s linear infinite}
 @keyframes dgFlow{from{stroke-dashoffset:0}to{stroke-dashoffset:-160}}
 @media(max-width:650px){
-  .domains-grid__item,.domains-grid__item:hover{min-height:165px;padding:1.05rem 1.15rem 0!important}
+  .domains-grid__item,.domains-grid__item:hover{aspect-ratio:1/1;min-height:0;padding:1.05rem 1.15rem 0!important}
   .domains-bottom-art{width:calc(100% + 2.3rem);margin-left:-1.15rem;height:58px}
 }
 @media(prefers-reduced-motion:reduce){.dg-flow{animation:none!important}}

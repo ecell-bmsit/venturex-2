@@ -87,7 +87,6 @@ function DomainCard({num, title, index}) {
     <article className="domains-grid__item">
       <div className="domains-top">
         <span className="domains-eyebrow">{num} / FOCUS</span>
-        <span className="domains-brackets" aria-hidden="true">[↗]</span>
       </div>
       <div className="domains-card-center">
         <h3>{title}</h3>
