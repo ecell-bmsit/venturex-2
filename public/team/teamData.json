@@ -8,12 +8,6 @@
       "socials": {"instagram": "https://www.instagram.com/bvaibhav_1199/", "linkedin": "https://www.linkedin.com/in/vaibhavbalakundi/"}
     },
     {
-      "name": "Milan S",
-      "position": "Mentor",
-      "image": "./assets/team/milan.webp",
-      "socials": {"instagram": "https://www.instagram.com/milxn_18/", "linkedin": "https://www.linkedin.com/in/milan4606/"}
-    },
-    {
       "name": "P Deepthi Jain",
       "position": "Vice President",
       "image": "./assets/team/deepthijain.webp",
@@ -22,8 +16,14 @@
     {
       "name": "Gagan H S",
       "position": "Vice President",
-      "image": "./assets/team/gaganhs.jpeg",
+      "image": "/team/gagan.jpeg",
       "socials": {"instagram": "https://www.instagram.com/_notgagann/", "linkedin": "https://www.linkedin.com/in/gagan-h-s-b12199347/"}
+    },
+    {
+      "name": "Milan S",
+      "position": "Mentor",
+      "image": "./assets/team/milan.webp",
+      "socials": {"instagram": "https://www.instagram.com/milxn_18/", "linkedin": "https://www.linkedin.com/in/milan4606/"}
     }
   ],
   "tech_domain": [
