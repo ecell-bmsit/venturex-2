@@ -1018,3 +1018,7 @@ header nav a.nav-cta:hover::before,header nav a.nav-cta:focus-visible::before{tr
   .domains-card-center h3{font-size:clamp(1.2rem,4.8vw,1.5rem);line-height:1.16}
   .domains-grid__item,.domains-grid__item:hover{min-height:220px;aspect-ratio:auto}
 }
+@media(max-width:900px){
+  html{scroll-padding-top:52px}
+  .page>header{position:sticky;top:0;z-index:100;background:#f8f8f5}
+}

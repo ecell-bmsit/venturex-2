@@ -376,16 +376,17 @@ export default function App() {
     if (isTeam) {
       window.history.pushState(null, '', `/${id}`);
       setIsTeam(false);
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          document.querySelector(id)?.scrollIntoView();
-        });
-      });
-    } else {
-      document.querySelector(id)?.scrollIntoView();
     }
+    // Measure the destination after React renders and the menu stops resizing.
+    requestAnimationFrame(() => {
+      requestAnimationFrame(async () => {
+        const header = document.querySelector('header');
+        const animations = header?.getAnimations() ?? [];
+        await Promise.allSettled(animations.map(animation => animation.finished));
+        document.querySelector(id)?.scrollIntoView({block: 'start'});
+      });
+    });
   };
-
   return <div className="page">
     <header className={menuOpen ? 'is-open' : ''}>
       <div className="header-inner">
@@ -446,4 +447,5 @@ export default function App() {
     <Analytics />
   </div>;
 }
+
 
