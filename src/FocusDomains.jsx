@@ -1,16 +1,16 @@
 import React, {useEffect, useRef} from 'react';
 
 const TOP_DOMAINS = [
-  {num: '01', title: 'AI & Agentic Systems'},
-  {num: '02', title: 'DeepTech & Emerging Technologies'},
-  {num: '03', title: 'AgriTech & FoodTech'},
+  {title: 'AI & Agentic Systems'},
+  {title: 'DeepTech & Emerging Technologies'},
+  {title: 'AgriTech & FoodTech'},
 ];
 
 const BOTTOM_DOMAINS = [
-  {num: '04', title: 'ClimateTech & Sustainability'},
-  {num: '05', title: 'HealthTech & MedTech'},
-  {num: '06', title: 'FinTech & Financial Innovation'},
-  {num: '07', title: 'Enterprise, Consumer & SaaS'},
+  {title: 'ClimateTech & Sustainability'},
+  {title: 'HealthTech & MedTech'},
+  {title: 'FinTech & Financial Innovation'},
+  {title: 'Enterprise, Consumer & SaaS'},
 ];
 
 function BlueDotStrip({seed}) {
@@ -82,12 +82,9 @@ function BlueDotStrip({seed}) {
   return <canvas ref={canvasRef} className="domains-bottom-art" aria-hidden="true" />;
 }
 
-function DomainCard({num, title, index}) {
+function DomainCard({title, index}) {
   return (
     <article className="domains-grid__item">
-      <div className="domains-top">
-        <span className="domains-eyebrow">{num} / FOCUS</span>
-      </div>
       <div className="domains-card-center">
         <h3>{title}</h3>
       </div>
@@ -109,12 +106,12 @@ export default function FocusDomains() {
         <div className="domains-bento">
           <div className="domains-grid-top">
             {TOP_DOMAINS.map((d, i) => (
-              <DomainCard key={d.num} {...d} index={i} />
+              <DomainCard key={d.title} {...d} index={i} />
             ))}
           </div>
           <div className="domains-grid-bottom">
             {BOTTOM_DOMAINS.map((d, i) => (
-              <DomainCard key={d.num} {...d} index={i + TOP_DOMAINS.length} />
+              <DomainCard key={d.title} {...d} index={i + TOP_DOMAINS.length} />
             ))}
           </div>
         </div>
@@ -122,3 +119,4 @@ export default function FocusDomains() {
     </section>
   );
 }
+

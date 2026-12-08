@@ -48,3 +48,19 @@
 .board-kicker{font-size:clamp(9px,1.15cqw,16px)}
 .board-copy h2{font-size:clamp(34px,5.2cqw,70px);line-height:.9;margin:3% 0 5%}
 .board-copy p{font-size:clamp(11px,1.35cqw,19px);line-height:1.38;max-width:100%}
+@media (max-width: 650px) {
+  .board-message{left:19%;right:12%;top:13%;bottom:18%;justify-content:flex-start;overflow:hidden}
+  .board-copy{width:100%;margin:0;padding:0}
+  .board-kicker{display:block;font-size:7px;line-height:1.15;letter-spacing:.04em}
+  .board-copy h2{font-size:clamp(24px,7.3cqw,32px);line-height:.84;margin:5px 0 8px}
+  .board-copy p{font-size:clamp(7px,2.15cqw,9px);line-height:1.18;max-width:100%;margin:0;overflow-wrap:normal}
+}
+/* Match the SVG's intrinsic ratio so content and frame share one coordinate space. */
+@media (max-width: 650px) {
+  .presentation-board{left:4%;top:9%;width:92%;height:auto;aspect-ratio:521.81 / 358.42}
+  .presentation-board>img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill}
+  .board-message{left:9%;right:9%;top:16%;bottom:9%;justify-content:center;overflow:visible}
+  .board-kicker{font-size:clamp(7px,2.1cqw,9px);line-height:1.2;letter-spacing:.02em}
+  .board-copy h2{font-size:clamp(25px,8cqw,34px);line-height:.85;margin:5px 0 7px}
+  .board-copy p{font-size:clamp(9px,2.6cqw,11px);line-height:1.2;max-width:100%}
+}
