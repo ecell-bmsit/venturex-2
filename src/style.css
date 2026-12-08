@@ -1019,6 +1019,29 @@ header nav a.nav-cta:hover::before,header nav a.nav-cta:focus-visible::before{tr
   .domains-grid__item,.domains-grid__item:hover{min-height:220px;aspect-ratio:auto}
 }
 @media(max-width:900px){
-  html{scroll-padding-top:52px}
-  .page>header{position:sticky;top:0;z-index:100;background:#f8f8f5}
+  html{scroll-padding-top:0}
+  .page>header{position:relative;top:auto;z-index:100;background:#f8f8f5}
 }
+/* Mobile header rails and bottom edge. */
+@media(max-width:900px){
+  .page>header{position:relative;top:auto;z-index:1000;width:100%;height:52px;padding:0 15px;background:#f8f8f5;border-bottom:1px dashed #565656;overflow:visible}
+  .page>header.is-open{height:100svh;overflow:hidden}
+  .page>header .header-inner{border-left:1px dashed #565656;border-right:1px dashed #565656;background:#f8f8f5}
+  .page>header .header-bar{height:51px}
+}
+@media(max-width:900px){
+  .hero{height:auto;min-height:0;justify-content:flex-start}
+  .hero-main{flex:none;justify-content:flex-start}
+}
+/* Keep the closed mobile drawer inside the 52px header. */
+@media(max-width:900px){
+  .page>header:not(.is-open){overflow:hidden}
+  .page>header:not(.is-open) .header-inner{height:51px;min-height:0;flex:none}
+  .page>header:not(.is-open) nav{display:none}
+  .page>header.is-open .header-inner{height:auto;min-height:0}
+  .page>header.is-open nav{display:flex}
+}
+@media(max-width:900px){
+  .page>header:not(.is-open) .header-bar{border-bottom:0}
+}
+
