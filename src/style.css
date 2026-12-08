@@ -995,3 +995,20 @@ header nav a.nav-cta:hover::before,header nav a.nav-cta:focus-visible::before{tr
 @media(prefers-reduced-motion:reduce){.dg-flow{animation:none!important}}
 
 .domains-bottom-art{height:76px}@media(max-width:650px){.domains-bottom-art{height:64px}}
+@media (min-width: 901px) {
+  .hero { border-bottom: 1px dashed #555; }
+}
+@media (min-width: 901px) {
+  .hero-bottom { position: relative; }
+  .hero-bottom::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: repeating-linear-gradient(to right, #555 0 3px, transparent 3px 6px);
+    pointer-events: none;
+    z-index: 10;
+  }
+}
