@@ -1,7 +1,7 @@
 import {useEffect, useRef, useState} from 'react'
 import presenter from './inspo/design/Presenting Lady.svg'
 import listeners from './inspo/design/Listeners.svg'
-import VentureOS from './VentureOS.jsx'
+import board from './inspo/design/Board.svg'
 import './PresentationScene.css'
 
 function HalftoneFigure({src,className}){
@@ -75,8 +75,13 @@ function BrickGame({active=true}){
 
 export default function PresentationScene(){
  return <div className="presentation-scene" aria-label="Interactive VentureX presentation">
-  <div className="presentation-board"><VentureOS Game={BrickGame}/></div>
-  <HalftoneFigure src={presenter} className="pitch-presenter"/>
-  <HalftoneFigure src={listeners} className="pitch-listeners"/>
+  <div className="presentation-board"><img src={board} alt="VentureX presentation board" /><div className="board-message"><div className="board-copy"><span className="board-kicker">A STAGE FOR WHAT COMES NEXT</span><h2>IDEAS INTO<br/><em>IMPACT.</em></h2><p>WHERE STUDENT FOUNDERS GET THE OPPORTUNITY TO PRESENT THEIR VENTURES TO INVESTORS, ENGAGE WITH INDUSTRY LEADERS AND EXPLORE WHAT COMES NEXT.</p></div></div></div>
+  <img src={presenter} className="pitch-presenter" alt="Presenter pointing at the board"/>
+  <img src={listeners} className="pitch-listeners" alt="Two seated listeners"/>
  </div>
 }
+
+
+
+
+
