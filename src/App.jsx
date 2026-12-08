@@ -400,7 +400,7 @@ export default function App() {
         <nav className={menuOpen ? 'is-open' : ''}>
           <a href="/" onClick={openHome}>HOME</a>
           <a href="#about" onClick={openSection('#about')}>ABOUT</a>
-          <a href="#timeline" onClick={openSection('#timeline')}>TIMELINE</a>
+          <a href="#domains" onClick={openSection('#domains')}>DOMAINS</a>
           <a href="#faqs" onClick={openSection('#faqs')}>FAQs</a>
           <a href="/team" className={isTeam ? 'is-active' : ''} onClick={openTeam}>TEAM</a>
           <a href={registrationUrl} target="_blank" rel="noopener noreferrer" className="black nav-cta" onClick={() => setMenuOpen(false)}><span>REGISTER NOW</span></a>
@@ -446,3 +446,4 @@ export default function App() {
     <Analytics />
   </div>;
 }
+

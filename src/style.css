@@ -1012,3 +1012,9 @@ header nav a.nav-cta:hover::before,header nav a.nav-cta:focus-visible::before{tr
     z-index: 10;
   }
 }
+/* Larger domain titles with wrapping for longer names. */
+.domains-card-center h3{font-size:clamp(1.35rem,2vw,2rem);line-height:1.16;max-width:100%;overflow-wrap:break-word}
+@media(max-width:650px){
+  .domains-card-center h3{font-size:clamp(1.2rem,4.8vw,1.5rem);line-height:1.16}
+  .domains-grid__item,.domains-grid__item:hover{min-height:220px;aspect-ratio:auto}
+}
