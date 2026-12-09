@@ -43,11 +43,11 @@
 .board-copy h2{font-size:clamp(22px,3.6cqw,48px);line-height:.9;margin:2% 0 3%}
 .board-copy p{max-width:85%;font-size:clamp(8px,.95cqw,13px);line-height:1.32}
 .board-topline,.board-bottomline{flex:none}
-.board-message{top:18%;bottom:25%;justify-content:center}
+.board-message{left:26%;right:26%;top:19%;bottom:24%;justify-content:center;overflow:hidden}
 .board-copy{margin:0;width:100%;padding:0}
-.board-kicker{font-size:clamp(9px,1.15cqw,16px)}
-.board-copy h2{font-size:clamp(34px,5.2cqw,70px);line-height:.9;margin:3% 0 5%}
-.board-copy p{font-size:clamp(11px,1.35cqw,19px);line-height:1.38;max-width:100%}
+.board-kicker{font-size:clamp(8px,1.05cqw,14px)}
+.board-copy h2{font-size:clamp(26px,4.3cqw,58px);line-height:.92;margin:2.5% 0 4%}
+.board-copy p{font-size:clamp(9px,1.15cqw,16px);line-height:1.35;max-width:100%}
 @media (max-width: 650px) {
   .board-message{left:19%;right:12%;top:13%;bottom:18%;justify-content:flex-start;overflow:hidden}
   .board-copy{width:100%;margin:0;padding:0}
