@@ -308,6 +308,7 @@ const faq = [
 ];
 
 const registrationUrl = 'https://unstop.com/o/z50C9nJ?lb=8XwWIxhy&utm_medium=Share&utm_source=competitions&utm_campaign=Ecell-bmsitm';
+const brochureUrl = 'https://drive.google.com/file/d/1DcRQzp3wEgyTbhKh3Gi8-El3mYPUwZld/view?usp=drive_link';
 
 export default function App() {
   const [open, setOpen] = useState(-1);
@@ -404,6 +405,7 @@ export default function App() {
           <a href="#domains" onClick={openSection('#domains')}>DOMAINS</a>
           <a href="#faqs" onClick={openSection('#faqs')}>FAQs</a>
           <a href="/team" className={isTeam ? 'is-active' : ''} onClick={openTeam}>TEAM</a>
+          <a href={brochureUrl} target="_blank" rel="noopener noreferrer" onClick={() => setMenuOpen(false)}>BROCHURE</a>
           <a href={registrationUrl} target="_blank" rel="noopener noreferrer" className="black nav-cta" onClick={() => setMenuOpen(false)}><span>REGISTER NOW</span></a>
         </nav>
       </div>
