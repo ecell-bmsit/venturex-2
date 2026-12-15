@@ -1063,3 +1063,7 @@ header nav a.nav-cta:hover::before,header nav a.nav-cta:focus-visible::before{tr
   .page>header:not(.is-open) .header-bar{border-bottom:0}
 }
 
+/* Hero funding highlight */
+.hero-funding{display:inline-block!important;max-width:22ch;padding:10px 14px;background:#3154ff;color:#fff;font:500 clamp(17px,1.6vw,24px)/1.1 EverettMono!important;margin:0 0 24px!important}
+@media(max-width:900px){.hero-funding{max-width:28ch;font-size:clamp(14px,3.6vw,20px)!important}}
+
