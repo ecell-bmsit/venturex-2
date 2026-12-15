@@ -555,7 +555,7 @@ header nav a.is-active{color:#3154ff}
 @media(min-width:901px){
   header .logo{width:44%}
   header nav{width:56%}
-  header nav a.nav-cta{flex:1.4;white-space:nowrap;padding:0 14px}
+  header nav a.nav-cta{flex:1;min-width:0;white-space:nowrap;padding:0 4px;font-size:13px;letter-spacing:-.02em}
 }
 header nav a.nav-cta{position:relative;overflow:hidden;isolation:isolate;background:#222;color:#fff}
 header nav a.nav-cta>span{position:relative;z-index:1}
