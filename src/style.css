@@ -276,16 +276,21 @@ nav a:hover,nav a:focus-visible{color:#3154ff}
 .why-heading p{max-width:34ch}
 
 /* Investor partner */
-.partner-section{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.8fr);gap:clamp(32px,8vw,140px);align-items:center;padding:clamp(72px,10vw,150px) 4%;border-bottom:1px dashed #555;background:#f8f8f5}
-.partner-heading>span{font:12px EverettMono;color:#3154ff;letter-spacing:.08em}
-.partner-heading h2{font:800 clamp(58px,8vw,138px)/.84 LilGrotesk;letter-spacing:-.03em;margin:24px 0 30px}
-.partner-heading p{max-width:34ch;font-size:clamp(18px,2vw,26px);line-height:1.2;margin:0}
-.partner-card{display:flex;flex-direction:column;align-items:center;gap:24px;padding:clamp(24px,4vw,54px);border:1px dashed #555;background:#fff;color:#222;transition:background 220ms ease,color 220ms ease,transform 220ms ease}
-.partner-card:hover,.partner-card:focus-visible{background:#3154ff;color:#fff;transform:translateY(-6px)}
-.partner-card img{display:block;width:min(100%,320px);height:auto;aspect-ratio:1;object-fit:contain}
-.partner-card span{font:500 clamp(14px,1.3vw,18px) EverettMono;text-align:center;letter-spacing:.04em}
-.partner-card b{font-weight:400;margin-left:8px}
-@media(max-width:700px){.partner-section{grid-template-columns:1fr;gap:44px;padding:72px 20px}.partner-heading h2{font-size:clamp(58px,15vw,92px)}.partner-heading p{font-size:20px}.partner-card{max-width:420px;width:100%;justify-self:center}}
+.partner-section{display:block;padding:clamp(64px,8vw,110px) 4%;border-bottom:1px dashed #555;background:#f8f8f5}
+.partner-heading{max-width:1350px;margin:0 auto clamp(42px,5vw,68px)}
+.partner-heading h2{font:400 clamp(58px,6vw,96px)/1 EleganceValentine,serif;letter-spacing:0;margin:0}
+.partner-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:1350px;margin:0 auto;border:1px solid #222;background:#fff}
+.partner-card{display:flex;min-height:clamp(360px,32vw,500px);flex-direction:column;align-items:stretch;padding:18px 16px 24px;border:0;color:#3154ff;background:#fff;transition:background 220ms ease,color 220ms ease}
+.partner-card:nth-child(odd){border-right:1px solid #222}
+.partner-card:nth-child(n+3){border-top:1px solid #222}
+.partner-card:hover,.partner-card:focus-visible{background:#3154ff;color:#fff;outline:none}
+.partner-card-label{font:400 clamp(12px,1.1vw,16px) EverettMono;letter-spacing:.02em}
+.partner-card-label b{font-weight:400;margin-left:8px}
+.partner-card-art{display:grid;place-items:center;flex:1;padding:32px 20px}
+.partner-card img{display:block;width:min(100%,310px);height:auto;max-height:210px;object-fit:contain;transition:transform 220ms ease}
+.partner-card:hover img,.partner-card:focus-visible img{transform:scale(1.03)}
+.partner-card p{max-width:30ch;margin:0;font:400 clamp(12px,1.1vw,15px)/1.35 EverettMono;color:currentColor}
+@media(max-width:700px){.partner-section{padding:72px 20px}.partner-grid{grid-template-columns:1fr}.partner-card{min-height:360px}.partner-card:nth-child(odd){border-right:0}.partner-card:nth-child(n+2){border-top:1px solid #222}}
 .why-composition{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,5vw,84px);align-items:center}
 .why-ribbons{aspect-ratio:1;overflow:hidden;background:#fff}
 .why-ribbons .pixel-ribbons{width:100%;height:100%;min-height:0;aspect-ratio:1;object-fit:contain}
