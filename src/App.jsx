@@ -9,6 +9,7 @@ import PixelRibbons from './PixelRibbons.jsx';
 import WhyCardArt from './WhyCardArt.jsx';
 import TeamPage from './TeamPage.jsx';
 import FocusDomains from './FocusDomains.jsx';
+import partnerLogo from './assets/Partner.png';
 import { Analytics } from '@vercel/analytics/react';
 
 const HL_GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&*<>/\\|![](){}?+=';
@@ -309,6 +310,7 @@ const faq = [
 
 const registrationUrl = 'https://unstop.com/o/z50C9nJ?lb=8XwWIxhy&utm_medium=Share&utm_source=competitions&utm_campaign=Ecell-bmsitm';
 const brochureUrl = 'https://drive.google.com/file/d/1DcRQzp3wEgyTbhKh3Gi8-El3mYPUwZld/view?usp=drive_link';
+const partnerUrl = 'https://www.thecampusangels.com/';
 
 export default function App() {
   const [open, setOpen] = useState(-1);
@@ -403,6 +405,7 @@ export default function App() {
           <a href="/" onClick={openHome}>HOME</a>
           <a href="#about" onClick={openSection('#about')}>ABOUT</a>
           <a href="#domains" onClick={openSection('#domains')}>DOMAINS</a>
+          <a href="#partner" onClick={openSection('#partner')}>PARTNER</a>
           <a href="#faqs" onClick={openSection('#faqs')}>FAQs</a>
           <a href="/team" className={isTeam ? 'is-active' : ''} onClick={openTeam}>TEAM</a>
           <a href={brochureUrl} target="_blank" rel="noopener noreferrer" onClick={() => setMenuOpen(false)}>BROCHURE</a>
@@ -416,6 +419,7 @@ export default function App() {
       <FocusDomains/>
       <section className="why-section" id="why" aria-labelledby="why-title"><div className="why-heading"><h2 id="why-title">WHY<br/>PARTICIPATE?</h2><p>Show the people who can help move your venture forward what you are building and why it matters.</p></div><div className="why-composition"><div className="why-ribbons"><PixelRibbons/></div><div className="why-benefits"><article><div className="why-card-copy"><span>01 / PITCH</span><h3>Pitch to investors</h3><p>Present your venture to investors, show what makes it valuable, and make your vision stand out.</p></div><WhyCardArt variant="fan"/></article><article><div className="why-card-copy"><span>02 / LEARN</span><h3>Learn from experts</h3><p>Get feedback from experienced founders and investors, sharpen your strategy, and build valuable connections.</p></div><WhyCardArt variant="wave"/></article><article><div className="why-card-copy"><span>03 / GROW</span><h3>Find growth opportunities</h3><p>Show your business potential to investors, find the support you need, and take your venture further.</p></div><WhyCardArt variant="loop"/></article></div></div></section>
       <section className="timeline-section" id="timeline" aria-labelledby="timeline-title"><div className="section-head"><h2 id="timeline-title">EVENT<br/>TIMELINE</h2><p>30 DECEMBER 2026<br/>9:00 AM — 4:00 PM IST<br/>BMSIT&amp;M, YELAHANKA, BENGALURU</p></div><div className="timeline-list"><article><span>01</span><div><h3>Submit online</h3><p>Share your startup pitch and video demonstration for evaluation.</p></div><small>ROUND 1</small></article><article><span>02</span><div><h3>Get shortlisted</h3><p>Selected teams are invited to present in person.</p></div><small>SELECTION</small></article><article><span>03</span><div><h3>Pitch to investors</h3><p>Present your product, business model, and vision live at BMSIT&amp;M.</p></div><small>ROUND 2</small></article></div></section>
+      <section className="partner-section" id="partner" aria-labelledby="partner-title"><div className="partner-heading"><span>INVESTOR PARTNER</span><h2 id="partner-title">MEET OUR<br/>PARTNER</h2><p>Campus Angels Network connects promising student founders with the people and support they need to grow.</p></div><a className="partner-card" href={partnerUrl} target="_blank" rel="noopener noreferrer" aria-label="Visit Campus Angels Network website"><img src={partnerLogo} alt="Campus Angels Network"/><span>CAMPUS ANGELS NETWORK <b aria-hidden="true">↗</b></span></a></section>
       <section className="faq" id="faqs"><h2>FREQUENTLY<br/>ASKED<br/>QUESTIONS</h2><div className="faq-list">{faq.map(([q,a],i)=><div className="faq-row" key={q}><button onClick={()=>setOpen(open===i?-1:i)} aria-expanded={open===i} aria-controls={`faq-answer-${i}`}><span>{q}</span><span className="faq-chevron" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></button><p id={`faq-answer-${i}`} hidden={open!==i}><b>A.</b> {a}</p></div>)}</div></section>
     </main>}
     <footer className="site-footer"><div className="footer-computer" aria-hidden="true"><RetroComputer/></div><div className="footer-column footer-brand"><h2 ref={footerBrandRef}>{'VENTUREX'.split('').map((c,i)=><span className="bd-ch" data-c={c} key={i}>{c}</span>)}</h2><p>A national stage for student founders to pitch their ventures to investors.</p><small>BY E-CELL BMSIT&amp;M</small>

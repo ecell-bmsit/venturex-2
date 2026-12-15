@@ -274,6 +274,18 @@ nav a:hover,nav a:focus-visible{color:#3154ff}
 .why-section{background:#ffffff;padding-bottom:clamp(56px,7vw,112px)}
 .why-heading{align-items:end;margin-bottom:clamp(36px,5vw,72px)}
 .why-heading p{max-width:34ch}
+
+/* Investor partner */
+.partner-section{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.8fr);gap:clamp(32px,8vw,140px);align-items:center;padding:clamp(72px,10vw,150px) 4%;border-bottom:1px dashed #555;background:#f8f8f5}
+.partner-heading>span{font:12px EverettMono;color:#3154ff;letter-spacing:.08em}
+.partner-heading h2{font:800 clamp(58px,8vw,138px)/.84 LilGrotesk;letter-spacing:-.03em;margin:24px 0 30px}
+.partner-heading p{max-width:34ch;font-size:clamp(18px,2vw,26px);line-height:1.2;margin:0}
+.partner-card{display:flex;flex-direction:column;align-items:center;gap:24px;padding:clamp(24px,4vw,54px);border:1px dashed #555;background:#fff;color:#222;transition:background 220ms ease,color 220ms ease,transform 220ms ease}
+.partner-card:hover,.partner-card:focus-visible{background:#3154ff;color:#fff;transform:translateY(-6px)}
+.partner-card img{display:block;width:min(100%,320px);height:auto;aspect-ratio:1;object-fit:contain}
+.partner-card span{font:500 clamp(14px,1.3vw,18px) EverettMono;text-align:center;letter-spacing:.04em}
+.partner-card b{font-weight:400;margin-left:8px}
+@media(max-width:700px){.partner-section{grid-template-columns:1fr;gap:44px;padding:72px 20px}.partner-heading h2{font-size:clamp(58px,15vw,92px)}.partner-heading p{font-size:20px}.partner-card{max-width:420px;width:100%;justify-self:center}}
 .why-composition{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,5vw,84px);align-items:center}
 .why-ribbons{aspect-ratio:1;overflow:hidden;background:#fff}
 .why-ribbons .pixel-ribbons{width:100%;height:100%;min-height:0;aspect-ratio:1;object-fit:contain}
