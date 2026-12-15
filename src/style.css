@@ -1067,3 +1067,9 @@ header nav a.nav-cta:hover::before,header nav a.nav-cta:focus-visible::before{tr
 .hero-funding{display:inline-block!important;max-width:22ch;padding:10px 14px;background:#3154ff;color:#fff;font:500 clamp(17px,1.6vw,24px)/1.1 EverettMono!important;margin:0 0 24px!important}
 @media(max-width:900px){.hero-funding{max-width:28ch;font-size:clamp(14px,3.6vw,20px)!important}}
 
+/* Hero hierarchy: the message belongs under VentureX, with funding as the flex. */
+.title-block:after{content:'A national stage for founders to pitch their ventures directly to investors.';display:block;max-width:28ch;margin:18px 0 0;font:400 clamp(18px,2vw,30px)/1.15 Everett,sans-serif}
+.hero-text>p:first-child{display:none}
+.hero-funding{display:block!important;max-width:22ch!important;padding:14px 16px!important;font:500 clamp(18px,2vw,28px)/1.08 EverettMono!important;letter-spacing:0;margin:0 0 30px!important}
+@media(max-width:900px){.title-block:after{max-width:25ch;margin:12px 12px 0;font-size:clamp(17px,4.5vw,24px)}.hero-funding{max-width:24ch!important;font-size:clamp(15px,3.8vw,22px)!important;padding:12px 14px!important}}
+
